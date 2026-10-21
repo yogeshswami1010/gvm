@@ -809,3 +809,28 @@ main > footer {
     cursor:pointer;
   }
 }
+
+/* Keep footer contact details inside their columns at every screen width. */
+.site-footer .footer-main > div { min-width: 0; }
+.site-footer .footer-column a { max-width: 100%; overflow-wrap: anywhere; font-size: 18px; }
+.site-footer .footer-column > span { font-size: 18px; }
+.site-footer .footer-contact { min-width: 0; }
+@media (min-width: 901px) {
+  .site-footer .footer-main { grid-template-columns: minmax(220px,1.3fr) repeat(2,minmax(110px,.7fr)) minmax(240px,1.4fr); gap: clamp(20px,2.5vw,40px); }
+  .hero-copy h1 { font-size: clamp(48px,5.3vw,86px); }
+  .founder-copy h2 { font-size: clamp(38px,3.5vw,62px); }
+  .feature-deck .deck-copy h2 { font-size: clamp(44px,4.4vw,70px); }
+  .gallery-heading h2 { font-size: clamp(44px,4.9vw,78px); }
+  .closing h2 { font-size: clamp(52px,6.5vw,104px); }
+}
+@media (max-width: 900px) {
+  .hero-copy h1,.inner-page .inner-hero h1 { font-size: clamp(40px,11.5vw,72px); }
+  .founder-copy h2,.gallery-heading h2,.closing h2,.contact-heading h2,.directory-heading h2 { font-size: clamp(38px,11vw,64px); }
+  .feature-deck .deck-copy h2 { font-size: clamp(38px,10.5vw,60px); }
+  .feature-deck .deck-card h3,.step-copy h3 { font-size: clamp(34px,9vw,52px); }
+}
+@media (max-width: 700px) {
+  .site-footer .footer-main { grid-template-columns: minmax(0,1fr); }
+  .site-footer .footer-column > span { font-size: 16px; }
+  .site-footer .footer-column a { font-size: 16px; line-height: 1.5; }
+}
