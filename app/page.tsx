@@ -39,7 +39,7 @@ export default function Home() {
  return <main><section className="hero" id="home">
   <video className="hero-media" autoPlay muted loop playsInline preload="metadata" poster="https://cdn.prod.website-files.com/67890d3b1a9365a1173c954e/68414b36c5bc5cd43e314e77_Videoframe.webp"><source src="/gvm-drone-hero.mp4" type="video/mp4"/></video><div className="hero-shade"/>
   <SiteHeader />
-  <div className="hero-copy shell"><div className="art-caption mono"><span>SWAMI SHRI RAM SHARANJI</span><span>1922–2022</span></div><h1>Gandhi Vidya<br/><em>Mandir (GVM)</em></h1><div className="hero-bottom"><p>Want to sell a painting or collection? You can, with the respect it deserves. PieterKoopt® keeps the painting and its story alive.</p><a className="pill light" href="#offer">Discover GVM <span>↗</span></a></div></div>
+  <div className="hero-copy shell"><div className="art-caption mono"><span>SWAMI SHRI RAM SHARANJI</span><span>1922–2022</span></div><h1>Gandhi Vidya<br/><em>Mandir (GVM)</em></h1><div className="hero-bottom"><p>Education with purpose. Service with sincerity. Gandhi Vidya Mandir nurtures knowledge, compassion and human values to empower communities and shape a brighter future.</p><a className="pill light" href="#offer">Discover GVM <span>↗</span></a></div></div>
   <div className="scroll-cue mono">SCROLL TO DISCOVER <span>↓</span></div>
  </section><section data-reveal className="intro section shell centenary" id="about">
   <div className="eyebrow mono">OUR FOUNDER · GVM</div>
