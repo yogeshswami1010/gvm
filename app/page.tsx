@@ -8,6 +8,10 @@ export default function Home() {
   nodes.forEach(node=>observer.observe(node));
   const onScroll=()=>{
    document.querySelector('.nav')?.classList.toggle('is-small',window.scrollY>80);
+   if(window.matchMedia('(max-width: 900px)').matches){
+    document.querySelectorAll<HTMLElement>('.process .step,.deck-card').forEach(card=>{card.style.removeProperty('opacity');card.style.removeProperty('transform')});
+    return;
+   }
    const steps=document.querySelector('.process .steps') as HTMLElement|null;
    const processCards=Array.from(document.querySelectorAll('.process .step')) as HTMLElement[];
    if(steps&&processCards.length){
@@ -33,8 +37,8 @@ export default function Home() {
    const starts=[.02,.34,.66],ends=[.25,.57,.89],finalX=[-82,0,82],finalY=[22,0,28],finalR=[-7,0,6];
    cards.forEach((card,index)=>{const raw=Math.max(0,Math.min(1,(progress-starts[index])/(ends[index]-starts[index])));const eased=1-Math.pow(1-raw,3);const y=140*(1-eased)+finalY[index]*eased;const x=finalX[index]*eased;const rotation=(index===0?-15:index===1?10:-9)*(1-eased)+finalR[index]*eased;card.style.opacity=String(raw);card.style.transform=`translate3d(${x}px,${y}px,0) rotate(${rotation}deg) scale(${.9+.1*eased})`});
   };
-  addEventListener('scroll',onScroll,{passive:true}); onScroll();
-  return()=>{observer.disconnect();removeEventListener('scroll',onScroll)};
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+  return()=>{observer.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll)};
  },[]);
  return <main><section className="hero" id="home">
   <video className="hero-media" autoPlay muted loop playsInline preload="metadata" poster="https://cdn.prod.website-files.com/67890d3b1a9365a1173c954e/68414b36c5bc5cd43e314e77_Videoframe.webp"><source src="/gvm-drone-hero.mp4" type="video/mp4"/></video><div className="hero-shade"/>
