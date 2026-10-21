@@ -584,7 +584,7 @@ main > footer {
 .inner-page .block-index { color: var(--sage); padding-top: 8px; font-size: 14px; }
 .inner-page .block-title { align-self: start; position: sticky; top: 135px; }
 .inner-page .block-title > span { color: #b83707; font-size: 12px; }
-.inner-page .block-title h2 { margin: 30px 0 0; font: 400 clamp(54px,6.4vw,108px)/.82 Georgia,serif; letter-spacing: -.07em; }
+.inner-page .block-title h2 { margin: 30px 0 0; font: 400 clamp(40px,4.8vw,80px)/.95 Georgia,serif; letter-spacing: -.07em; }
 .inner-page .block-copy { align-self: center; }
 .inner-page .block-copy p { max-width: 620px; margin: 0; font-size: clamp(17px,1.32vw,21px); line-height: 1.7; }
 .inner-page .block-copy p + p { margin-top: 28px; padding-top: 28px; border-top: 1px solid rgba(21,25,24,.18); }
@@ -618,7 +618,7 @@ main > footer {
   .inner-page .inner-page-body { padding: 42px 0; }
   .inner-page .inner-content-block { grid-template-columns: 1fr; gap: 18px; padding-block: 54px; }
   .inner-page .block-index { padding: 0; }
-  .inner-page .block-title h2 { margin-top: 20px; font-size: 16vw; }
+  .inner-page .block-title h2 { margin-top: 20px; font-size: clamp(34px,11vw,56px); }
   .inner-page .block-copy { grid-column: auto; }
   .inner-page .block-copy p,.inner-page .block-copy li { font-size: 16px; }
   .inner-page .inner-content-block:nth-child(even) .block-copy { padding: 24px; box-shadow: 8px 8px 0 rgba(21,25,24,.09); }
