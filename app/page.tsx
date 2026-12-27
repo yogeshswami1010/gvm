@@ -54,7 +54,7 @@ export default function Home() {
     </figure>
     <div className="founder-copy">
       <span className="mono">A LIFE OF SERVICE</span>
-      <h2>Swami Shri<br />Ram Sharanji<br /><em>1922–2022</em></h2>
+      <h2><span className="founder-name">Swami Shri Ram Sharanji</span><em>1922–2022</em></h2>
       <p>11th Feb 2022 marks the Birth Centenary of an Icon - Late Swami Shri Ram Sharanji (Formerly Shri Kanhaiyalalji Dugar). Swamiji has inspired generations of families of Sardarshahr, Churu, Rajasthan. Born and brought up in the erstwhile princely State of Bikaner, Shri Kanhaiyalal Dugar was spiritually inclined since his childhood. He devoted his entire life towards giving back to society. He took it a step further by leaving his luxurious house in Rajasthan to set up his dream charity project.</p>
       <a className="text-link mono" href="/about">READ MORE ABOUT GVM <span>↗</span></a>
     </div>

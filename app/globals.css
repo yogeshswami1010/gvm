@@ -954,3 +954,14 @@ h3,
 .feature-deck .deck-card h3 {
   font: 400 clamp(40px, 3.5vw, 66px) / .9 Georgia, serif;
 }
+
+/* Keep the founder name on one line, with the dates on their own line. */
+.founder-copy .founder-name {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(18px, 2.1vw, 40px);
+  line-height: 1.1;
+}
+@media (max-width: 900px) {
+  .founder-copy .founder-name { font-size: clamp(18px, 4.5vw, 36px); }
+}
