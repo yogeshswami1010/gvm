@@ -1,3 +1,4 @@
+import { AboutPage } from './about-page';
 import { GvmPageData } from './gvm-content';
 import { SiteFooter, SiteHeader } from './site-chrome';
 
@@ -21,6 +22,7 @@ export function GvmPage({ page }: { page: GvmPageData }) {
   const isAbout = page.kicker === 'ABOUT GVM';
   const isContact = page.kicker === 'CONTACT';
   const isGaushala = page.kicker === 'GAU SHALA';
+  if (isAbout) return <AboutPage />;
 
   return (
     <main className="gvm-site inner-page">
@@ -61,21 +63,6 @@ export function GvmPage({ page }: { page: GvmPageData }) {
         </div>
       </section>}
 
-      {isAbout && <>
-        <section className="mission-section">
-          <div className="shell">
-            <div className="mission-heading"><span className="mono">GVM · SERVICE WITH SINCERITY</span><h2>Our mission</h2></div>
-            <div className="mission-copy">
-              <p>Gandhi Vidya Mandir (GVM) signifies an educational establishment that sows the seed of humanism into each human being. If I were to elaborate, ‘Gandhi Vidya’ would augment a life-style that is useful to all and benign to all; that would keep the human society held together despite diversity of views, environments and aptitudes, by an abiding bond of love; and that should, as well, be able to prevent degeneration of human society by providing equitable education of the highest order in different streams of knowledge. That would also foster rural upliftment, character building, creation of addiction-free society, self-purification, awareness for health and hygiene, “think no ill – do no ill” to anyone, and an urge to extend a helping hand in fulfilling the basic needs (of the society). I would call it GANDHI VIDYA, and its veritable sanctum would be MANDIR.</p>
-              <blockquote><span>॥ कुछ ना चाहो | काम आ जाओ ॥<br/>॥ कोई और नहीं | कोई गैर नहीं ॥</span><strong>-Swami Shri Ramsharanji</strong><small>Formerly Shri Kanhaiyalal Dugar<br/>Our Founder</small></blockquote>
-            </div>
-          </div>
-        </section>
-        <section className="story section shell" id="stories">
-          <div className="story-art"><div className="frame"><img className="story-photo" src="/gh.avif" alt="Swami Shri Ram Sharanji"/></div></div>
-          <div className="story-copy"><div className="eyebrow mono">A LIFE THAT LIVES ON</div><h2>A life given<br/>to <em>service</em></h2><p>Inspired by Swami Shri Ramsharanji and Gandhian ideals, GVM believes learning becomes meaningful when it uplifts people, families and communities.</p><a className="pill" href="/gaushala">Explore the GVM story <span>↗</span></a></div>
-        </section>
-      </>}
 
       <section className="gvm-page-cta inner-page-cta">
         <p>GANDHI VIDYA MANDIR · SARDARSHAHR, RAJASTHAN</p>
