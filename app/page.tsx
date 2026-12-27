@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { SiteHeader } from './site-chrome';
 import './home.css';
 
@@ -41,8 +41,8 @@ export default function Home() {
     const nodes = document.querySelectorAll<HTMLElement>([
       '.home-stats > div', '.home-founder-photo', '.home-founder-copy',
       '.home-section-intro', '.home-institution-card', '.home-work-card',
-      '.home-journey-photo', '.home-journey-copy', '.home-campus > div',
-      '.home-campus > button', '.home-story', '.home-support > *', '.home-footer > div',
+      '.home-journey-photo', '.home-journey-copy',
+      '.home-story', '.home-support > *', '.home-footer > div',
     ].join(','));
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -147,9 +147,6 @@ export default function Home() {
       delete timeline.dataset.journeyProgress;
     };
   }, []);
-  const film = useRef<HTMLDialogElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const closeFilm = () => { video.current?.pause(); film.current?.close(); };
 
   return <main className="home-page">
     <section className="hero" id="home">
@@ -194,12 +191,6 @@ export default function Home() {
       <div className="home-journey-copy"><h2 id="journey-title">A journey of service</h2><div className="home-journey-timeline"><div className="home-journey-track" aria-hidden="true"><span /></div><ol>{journey.map(([year,description]) => <li key={year}><strong>{year}</strong><i className="home-journey-marker" aria-hidden="true" /><span>{description}</span></li>)}</ol></div></div>
     </section>
 
-    <section className="home-campus" aria-labelledby="campus-title">
-      <img src="/gvm-campus-aerial.jpg" alt="Aerial view of the green Gandhi Vidya Mandir campus in Sardarshahr" loading="lazy" />
-      <div><h2 id="campus-title">Explore our campus.</h2><p>A sprawling, green campus in<br />Sardarshahr, Rajasthan.</p></div>
-      <button type="button" onClick={() => film.current?.showModal()} aria-label="Watch the GVM campus film"><span aria-hidden="true">▶</span></button>
-      <a href="/about" className="home-campus-link">Discover GVM <span aria-hidden="true">↗</span></a>
-    </section>
 
     <section className="home-life home-row" aria-labelledby="life-title">
       <div className="home-section-intro"><span className="home-rule" /><h2 id="life-title">Life at GVM.</h2><p>Stories of learning, service and community from across our campus.</p></div>
@@ -218,6 +209,5 @@ export default function Home() {
       <div className="home-footer-bottom"><span>© 2026 Gandhi Vidya Mandir</span><a href="mailto:gvmcentraloffice@gmail.com">gvmcentraloffice@gmail.com</a><a href="tel:+911564220025">01564-220025</a></div>
     </footer>
 
-    <dialog ref={film} className="home-film" aria-labelledby="home-film-title" onCancel={() => video.current?.pause()} onClick={event => { if(event.target === event.currentTarget) closeFilm(); }}><div><button className="home-film-close" type="button" onClick={closeFilm}>Close ×</button><h2 id="home-film-title">Explore Gandhi Vidya Mandir</h2><video ref={video} controls playsInline preload="none" poster="/gvm-campus-aerial.jpg"><source src="/gvm-drone-hero.mp4" type="video/mp4" /><p>Your browser does not support video. <a href="/gvm-drone-hero.mp4">Open the campus film</a>.</p></video></div></dialog>
   </main>;
 }
