@@ -940,3 +940,13 @@ h1,h2,h3 { overflow-wrap: anywhere; }
 @media (max-width: 900px) {
   .process .step.is-visible,.process .step:hover,.process .step.is-visible:hover { transform: none; }
 }
+
+/* Shared typography for every level-three heading. */
+h3,
+.benefit h3,
+.step-copy h3,
+.feature-deck .deck-card h3,
+.overview-grid h3,
+.office-card h3 {
+  font: 400 clamp(46px, 6vw, 58px) / .9 Georgia, serif;
+}
