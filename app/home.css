@@ -332,7 +332,7 @@
 .home-institution-badge > span { opacity: .5; }
 .home-institutions .home-institution-slider .home-institution-card > div { position: absolute; z-index: 1; left: 26px; right: 26px; bottom: 30px; padding: 22px 0 0; min-height: 0; border-top: 1px solid #e5dfd15c; }
 .home-institutions .home-institution-slider .home-institution-card p { margin: 0 0 14px; padding: 0; color: #e5dfd1b3; font-size: 9px; line-height: 1.6; letter-spacing: .1em; }
-.home-page .home-institutions .home-institution-slider .home-institution-card h3 { color: #fff9ed; font: 400 clamp(27px,2.5vw,37px)/1.08 Georgia,serif; letter-spacing: -.035em; padding-right: 48px; overflow-wrap: normal; }
+.home-page .home-institutions .home-institution-slider .home-institution-card h3 { color: #fff9ed; font: 400 clamp(24px,2.1vw,31px)/1.12 Georgia,serif; letter-spacing: -.035em; padding-right: 48px; overflow-wrap: normal; }
 .home-institutions .home-institution-card .home-arrow { right: 0; bottom: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #e5dfd170; border-radius: 50%; color: #f7f1e4; font-size: 23px; transition: background .3s ease,border-color .3s ease,rotate .3s ease; }
 .home-institutions .home-institution-controls { padding-top: 4px; gap: 28px; }
 .home-institutions .home-institution-buttons button { width: 50px; height: 50px; }

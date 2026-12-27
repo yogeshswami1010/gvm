@@ -13,7 +13,7 @@ const institutions = [
   { name: 'Shri Bhanwar Lal Dugar Ayurveda Vishva Bharti', detail: 'Ayurveda education', image: '/gvm-activities.png', position: '50% 40%', href: '/activities' },
   { name: 'Swami Shri Ramsharan Ji College of Pharmacy', detail: 'Pharmacy education', image: '/gvm-basic-school.jpg', position: '50% 40%', href: '/activities' },
   { name: 'Gaushala Gandhi Vidhya Mandir', detail: 'Care, conservation & compassion', image: '/gvm-cattle.jpg', position: '50% 50%', href: '/gaushala' },
-  { name: 'KRISHI VIGYAN KENDRA', detail: 'Agriculture & rural development', image: '/gvm-campus-aerial.jpg', position: '50% 25%', href: '/activities' },
+  { name: 'Krishi Vigyan Kendra', detail: 'Agriculture & rural development', image: '/gvm-campus-aerial.jpg', position: '50% 25%', href: '/activities' },
   { name: 'Balgarh', detail: 'Part of the GVM community', image: '/gvm-balbari.jpg', position: '50% 50%', href: '/activities' },
 ];
 const work = [
