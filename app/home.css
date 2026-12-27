@@ -282,3 +282,35 @@
   .home-life .home-story[data-home-reveal].home-revealed:hover .home-story-image img,
   .home-life .home-story[data-home-reveal].home-revealed:focus-visible .home-story-image img { transform: scale(1.055); }
 }
+
+/* Nine-institution slider: native touch scrolling and keyboard navigation. */
+.home-institution-slider { min-width: 0; }
+.home-institution-slider .home-institution-grid { --institution-gap: 22px; display: flex; gap: var(--institution-gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: 8px 0 22px; scrollbar-width: none; }
+.home-institution-slider .home-institution-grid::-webkit-scrollbar { display: none; }
+.home-institution-slider .home-institution-card { display: flex; flex: 0 0 calc((100% - var(--institution-gap) * 2) / 3); scroll-snap-align: start; scroll-margin: 0; align-self: stretch; }
+.home-institution-slider .home-institution-card > img { height: clamp(220px,23vw,340px); flex-shrink: 0; }
+.home-institution-slider .home-institution-card > div { display: flex; flex-direction: column; min-height: 220px; padding: 26px 22px 44px; }
+.home-page .home-institution-slider .home-institution-card h3 { max-width: none; font-size: clamp(23px,1.9vw,29px); line-height: 1.1; overflow-wrap: anywhere; }
+.home-institution-slider .home-institution-card p { margin-top: auto; padding-top: 18px; }
+.home-institution-controls { display: flex; align-items: center; gap: 24px; padding-top: 8px; }
+.home-institution-count { flex-shrink: 0; color: var(--home-paper); font: 400 12px/1.5 Arial,sans-serif; letter-spacing: .08em; }
+.home-institution-count > span { color: #e5dfd180; margin-left: 6px; }
+.home-institution-position { height: 2px; flex: 1; background: #e5dfd12e; overflow: hidden; }
+.home-institution-position > span { display: block; height: 100%; background: var(--home-orange); transition: width .4s ease; }
+.home-institution-buttons { display: flex; gap: 10px; }
+.home-institution-buttons button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #e5dfd170; background: transparent; color: var(--home-paper); font-size: 24px; cursor: pointer; transition: background .25s ease,border-color .25s ease; }
+.home-institution-buttons button:hover:not(:disabled) { background: var(--home-orange); border-color: var(--home-orange); }
+.home-institution-buttons button:disabled { opacity: .3; cursor: default; }
+@media (max-width: 1100px) {
+  .home-institution-slider .home-institution-card { flex-basis: calc((100% - var(--institution-gap)) / 2); }
+}
+@media (max-width: 600px) {
+  .home-institution-slider .home-institution-card { flex-basis: 100%; }
+  .home-institution-slider .home-institution-card > img { height: 280px; }
+  .home-institution-slider .home-institution-card > div { min-height: 200px; }
+  .home-institution-controls { gap: 16px; }
+  .home-institution-buttons button { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-institution-position > span,.home-institution-buttons button { transition: none; }
+}

@@ -1,13 +1,20 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SiteHeader } from './site-chrome';
 import './home.css';
 
+// Images can be replaced per institution without changing the slider.
 const institutions = [
-  { name: 'IASE Deemed University', detail: 'Higher education & research', image: '/gvm-campus-aerial.jpg', position: '50% 62%' },
-  { name: 'Basic Public School', detail: 'Values-based school education', image: '/gvm-basic-school.jpg', position: '50% 40%' },
-  { name: 'Balbari School', detail: 'Foundations for lifelong learning', image: '/gvm-balbari.jpg', position: '50% 20%' },
+  { name: 'Basic Public School', detail: 'Values-based school education', image: '/gvm-basic-school.jpg', position: '50% 40%', href: '/activities' },
+  { name: 'Balbari Montessori School', detail: 'Foundations for lifelong learning', image: '/gvm-balbari.jpg', position: '50% 20%', href: '/activities' },
+  { name: 'Meera Niketan Senior Secondary School', detail: 'School education', image: '/gvm-students.jpg', position: '50% 40%', href: '/activities' },
+  { name: 'IASE Deemed University', detail: 'Higher education & research', image: '/gvm-campus-aerial.jpg', position: '50% 62%', href: '/activities' },
+  { name: 'Shri Bhanwar Lal Dugar Ayurveda Vishva Bharti', detail: 'Ayurveda education', image: '/gvm-activities.png', position: '50% 40%', href: '/activities' },
+  { name: 'Swami Shri Ramsharan Ji College of Pharmacy', detail: 'Pharmacy education', image: '/gvm-basic-school.jpg', position: '50% 40%', href: '/activities' },
+  { name: 'Gaushala Gandhi Vidhya Mandir', detail: 'Care, conservation & compassion', image: '/gvm-cattle.jpg', position: '50% 50%', href: '/gaushala' },
+  { name: 'KRISHI VIGYAN KENDRA', detail: 'Agriculture & rural development', image: '/gvm-campus-aerial.jpg', position: '50% 25%', href: '/activities' },
+  { name: 'Balgarh', detail: 'Part of the GVM community', image: '/gvm-balbari.jpg', position: '50% 50%', href: '/activities' },
 ];
 const work = [
   { name: 'Education', detail: 'Learning for a better society', image: '/gvm-balbari.jpg', href: '/activities', featured: true },
@@ -30,6 +37,35 @@ const journey = [
 ];
 
 export default function Home() {
+  const institutionTrack = useRef<HTMLDivElement>(null);
+  const [institutionIndex, setInstitutionIndex] = useState(0);
+  const [institutionsVisible, setInstitutionsVisible] = useState(3);
+  useEffect(() => {
+    const track = institutionTrack.current;
+    if (!track) return;
+    const update = () => {
+      const card = track.firstElementChild as HTMLElement | null;
+      if (!card) return;
+      const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      const stride = card.offsetWidth + gap;
+      const visible = Math.max(1, Math.round((track.clientWidth + gap) / stride));
+      setInstitutionsVisible(visible);
+      setInstitutionIndex(Math.max(0, Math.min(institutions.length - visible, Math.round(track.scrollLeft / stride))));
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(track);
+    track.addEventListener('scroll', update, { passive: true });
+    update();
+    return () => { observer.disconnect(); track.removeEventListener('scroll', update); };
+  }, []);
+  const moveInstitutions = (direction: number) => {
+    const track = institutionTrack.current;
+    const card = track?.firstElementChild as HTMLElement | null;
+    if (!track || !card) return;
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const next = Math.max(0, Math.min(institutions.length - institutionsVisible, institutionIndex + direction));
+    track.scrollTo({ left: next * (card.offsetWidth + gap), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
   useEffect(() => {
     const onScroll = () => document.querySelector('.reference-nav')?.classList.toggle('is-small', window.scrollY > 80);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -178,7 +214,16 @@ export default function Home() {
 
     <section className="home-institutions home-row" aria-labelledby="institutions-title">
       <div className="home-section-intro"><span className="home-rule" /><h2 id="institutions-title">One vision.<br />Many institutions.</h2><p>A group of educational institutions serving learners across disciplines and generations.</p><a className="home-small-link" href="/activities">Explore education <span aria-hidden="true">↗</span></a></div>
-      <div className="home-institution-grid">{institutions.map(item => <a className="home-institution-card" href="/activities" key={item.name}><img src={item.image} alt={item.name === 'IASE Deemed University' ? 'IASE campus at Gandhi Vidya Mandir' : 'Education at Gandhi Vidya Mandir'} style={{objectPosition:item.position}} loading="lazy" /><div><h3>{item.name}</h3><p>{item.detail}</p><span className="home-arrow" aria-hidden="true">→</span></div></a>)}</div>
+      <div className="home-institution-slider">
+        <div className="home-institution-grid" id="institution-slides" ref={institutionTrack} tabIndex={0} role="group" aria-label="Browse all nine GVM institutions" onKeyDown={event => { if(event.target !== event.currentTarget) return; if(event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); moveInstitutions(event.key === 'ArrowRight' ? 1 : -1); } }}>
+          {institutions.map(item => <a className="home-institution-card" href={item.href} key={item.name}><img src={item.image} alt="" style={{objectPosition:item.position}} loading="lazy" /><div><h3>{item.name}</h3><p>{item.detail}</p><span className="home-arrow" aria-hidden="true">→</span></div></a>)}
+        </div>
+        <div className="home-institution-controls">
+          <span className="home-institution-count" aria-live="polite" aria-atomic="true">{String(institutionIndex + 1).padStart(2, '0')}–{String(Math.min(institutionIndex + institutionsVisible, institutions.length)).padStart(2, '0')} <span>/ {String(institutions.length).padStart(2, '0')}</span></span>
+          <div className="home-institution-position" aria-hidden="true"><span style={{width: `${(institutionIndex + institutionsVisible) / institutions.length * 100}%`}} /></div>
+          <div className="home-institution-buttons"><button type="button" aria-label="Previous institutions" aria-controls="institution-slides" disabled={institutionIndex === 0} onClick={() => moveInstitutions(-1)}>←</button><button type="button" aria-label="Next institutions" aria-controls="institution-slides" disabled={institutionIndex >= institutions.length - institutionsVisible} onClick={() => moveInstitutions(1)}>→</button></div>
+        </div>
+      </div>
     </section>
 
     <section className="home-work home-row" aria-labelledby="work-title">
