@@ -6,13 +6,6 @@
 .home-page a { text-decoration: none; }
 .home-page a:focus-visible,.home-page button:focus-visible,.home-page summary:focus-visible { outline: 2px solid var(--home-orange); outline-offset: 4px; }
 .home-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.home-page .reference-nav { position: relative; inset: auto; height: 66px; width: 100%; border: 0; border-radius: 0; background: var(--home-dark); animation: none; }
-.home-page .reference-nav .logo-cell { min-width: 0; padding-inline: 28px; border: 0; }
-.home-page .reference-nav .logo-wordmark { font-size: clamp(16px,1.6vw,23px); }
-.home-page .reference-nav nav { padding-inline: 8px; }
-.home-page .reference-nav nav a { height: 46px; padding-inline: clamp(10px,1.2vw,22px); font-size: 11px; background: transparent; }
-.home-page .reference-nav .request-offer { min-width: 160px; height: 42px; margin-right: 20px; font-size: 11px; color: var(--home-paper); }
-.home-page .reference-nav .request-offer b { background: transparent; }
 .home-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 20px 28px; border-bottom: 1px solid #111a1650; }
 .home-stats > div { text-align: center; display: grid; gap: 3px; }
 .home-stats > div + div { border-left: 1px solid #111a1645; }
@@ -101,16 +94,7 @@
 .home-page .home-film h2 { font-size: clamp(24px,3vw,40px); margin: 0 100px 22px 0; line-height: 1.1; }
 .home-film video { width: 100%; max-height: 70svh; display: block; }
 .home-film-close { position: absolute; top: 22px; right: 22px; background: transparent; color: var(--home-paper); border: 1px solid; padding: 7px 12px; cursor: pointer; }
-@media (min-width: 981px) and (max-width: 1150px) {
-  .home-page .reference-nav .logo-cell { padding-inline: 16px; }
-  .home-page .reference-nav .logo-wordmark { font-size: 17px; }
-  .home-page .reference-nav nav a { padding-inline: 8px; font-size: 10px; }
-  .home-page .reference-nav .request-offer { min-width: 130px; margin-right: 12px; padding-inline: 10px; }
-}
 @media (max-width: 980px) {
-  .home-page .reference-nav { height: 60px; }
-  .home-page .reference-nav .logo-cell { padding-inline: 20px; }
-  .home-page .reference-nav .request-offer { display: none; }
   .home-row { padding-inline: 20px; gap: 20px; grid-template-columns: 23% minmax(0,1fr); }
   .home-section-intro { padding-left: 0; padding-right: 10px; }
   .home-institution-grid { gap: 12px; }
@@ -187,3 +171,7 @@
 
 .home-page .home-institutions .home-section-intro h2 { white-space: normal; }
 .home-page .home-institutions .home-section-intro h2 br { display: initial; }
+
+/* Preserve the original video hero above the new editorial sections. */
+.home-page > .hero { color: var(--cream); }
+.home-page .hero-bottom p { margin: 0 0 32px; }
