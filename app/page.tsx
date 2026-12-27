@@ -72,7 +72,7 @@ export default function Home() {
     const milestones = Array.from(timeline.querySelectorAll<HTMLElement>('li'));
     const markers = Array.from(timeline.querySelectorAll<HTMLElement>('.home-journey-marker'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const duration = 6000;
+    const duration = 12000;
     let frame = 0;
     let started = false;
     let startTime: number | null = null;
@@ -122,8 +122,20 @@ export default function Home() {
     timeline.dataset.journeyProgress = '';
     measure();
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { start(); observer.disconnect(); }
-    }, { threshold: 0.15 });
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+          started = false;
+          startTime = null;
+          progress = reducedMotion.matches ? 1 : 0;
+          render();
+          return;
+        }
+        const visibleHeight = Math.min(entry.boundingClientRect.height * .6, window.innerHeight * .35);
+        if (entry.intersectionRect.height >= visibleHeight) start();
+      });
+    }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1], rootMargin: '0px 0px -15% 0px' });
     observer.observe(timeline);
     window.addEventListener('resize', measure);
     reducedMotion.addEventListener('change', onMotionChange);
