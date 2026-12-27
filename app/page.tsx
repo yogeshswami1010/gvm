@@ -213,10 +213,10 @@ export default function Home() {
     </section>
 
     <section className="home-institutions home-row" aria-labelledby="institutions-title">
-      <div className="home-section-intro"><span className="home-rule" /><h2 id="institutions-title">One vision.<br />Many institutions.</h2><p>A group of educational institutions serving learners across disciplines and generations.</p><a className="home-small-link" href="/activities">Explore education <span aria-hidden="true">↗</span></a></div>
+      <div className="home-section-intro home-institutions-heading"><div><span className="home-institutions-eyebrow">The GVM network · 09 institutions</span><h2 id="institutions-title">One vision.<br /><em>Many institutions.</em></h2></div><div className="home-institutions-intro"><p>A shared commitment to learning, care and service. Discover the institutions that bring the GVM vision to life.</p><a className="home-small-link" href="/activities">Explore our institutions <span aria-hidden="true">↗</span></a></div></div>
       <div className="home-institution-slider">
         <div className="home-institution-grid" id="institution-slides" ref={institutionTrack} tabIndex={0} role="group" aria-label="Browse all nine GVM institutions" onKeyDown={event => { if(event.target !== event.currentTarget) return; if(event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); moveInstitutions(event.key === 'ArrowRight' ? 1 : -1); } }}>
-          {institutions.map(item => <a className="home-institution-card" href={item.href} key={item.name}><img src={item.image} alt="" style={{objectPosition:item.position}} loading="lazy" /><div><h3>{item.name}</h3><p>{item.detail}</p><span className="home-arrow" aria-hidden="true">→</span></div></a>)}
+          {institutions.map((item, index) => <a className="home-institution-card" href={item.href} key={item.name}><img src={item.image} alt="" style={{objectPosition:item.position}} loading="lazy" /><span className="home-institution-badge">{String(index + 1).padStart(2, '0')} <span aria-hidden="true">/</span> 09</span><div><p>{item.detail}</p><h3>{item.name}</h3><span className="home-arrow" aria-hidden="true">↗</span></div></a>)}
         </div>
         <div className="home-institution-controls">
           <span className="home-institution-count" aria-live="polite" aria-atomic="true">{String(institutionIndex + 1).padStart(2, '0')}–{String(Math.min(institutionIndex + institutionsVisible, institutions.length)).padStart(2, '0')} <span>/ {String(institutions.length).padStart(2, '0')}</span></span>

@@ -314,3 +314,40 @@
 @media (prefers-reduced-motion: reduce) {
   .home-institution-position > span,.home-institution-buttons button { transition: none; }
 }
+
+/* Institutions: full-width introduction and immersive photographic slides. */
+.home-institutions.home-row { display: block; padding: clamp(64px,7vw,112px) clamp(24px,4vw,64px); background: radial-gradient(ellipse at top left,#26392c66,transparent 60%),var(--home-dark); }
+.home-institutions .home-institutions-heading { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: 48px; padding: 0 0 42px; margin-bottom: 34px; border: 0; border-bottom: 1px solid #e5dfd133; }
+.home-institutions-eyebrow { display: block; margin-bottom: 22px; color: #ee8b54; font: 400 10px/1.5 Arial,sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.home-page .home-institutions-heading h2 { max-width: none; font: 400 clamp(42px,4.8vw,70px)/1.04 Georgia,serif; letter-spacing: -.055em; }
+.home-institutions-heading h2 em { font-weight: 400; color: #c5cfbd; }
+.home-institutions-intro { max-width: 370px; justify-self: end; padding-bottom: 4px; }
+.home-institutions-intro > p { color: #e5dfd1b8; font-size: 15px; line-height: 1.8; }
+.home-institutions-intro .home-small-link { margin-top: 24px; border-color: #e5dfd170; font-size: 10px; }
+.home-institutions .home-institution-grid { --institution-gap: 24px; padding-bottom: 26px; }
+.home-institutions .home-institution-slider .home-institution-card { position: relative; height: clamp(430px,42vw,580px); background: #25382b; border: 1px solid #e5dfd126; box-shadow: none; isolation: isolate; }
+.home-institutions .home-institution-card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg,#0a180c24,transparent 30%,#0a180ce8 82%,#0a180c 100%); pointer-events: none; }
+.home-institutions .home-institution-slider .home-institution-card > img { position: absolute; inset: 0; z-index: -2; height: 100%; width: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease; }
+.home-institutions .home-institution-badge { position: absolute; top: 22px; left: 22px; display: flex; gap: 9px; padding: 9px 12px; border: 1px solid #e5dfd180; background: #111a1699; color: #f6f2e8; font: 400 10px/1.3 Arial,sans-serif; letter-spacing: .1em; }
+.home-institution-badge > span { opacity: .5; }
+.home-institutions .home-institution-slider .home-institution-card > div { position: absolute; z-index: 1; left: 26px; right: 26px; bottom: 30px; padding: 22px 0 0; min-height: 0; border-top: 1px solid #e5dfd15c; }
+.home-institutions .home-institution-slider .home-institution-card p { margin: 0 0 14px; padding: 0; color: #e5dfd1b3; font-size: 9px; line-height: 1.6; letter-spacing: .1em; }
+.home-page .home-institutions .home-institution-slider .home-institution-card h3 { color: #fff9ed; font: 400 clamp(27px,2.5vw,37px)/1.08 Georgia,serif; letter-spacing: -.035em; padding-right: 48px; overflow-wrap: normal; }
+.home-institutions .home-institution-card .home-arrow { right: 0; bottom: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #e5dfd170; border-radius: 50%; color: #f7f1e4; font-size: 23px; transition: background .3s ease,border-color .3s ease,rotate .3s ease; }
+.home-institutions .home-institution-controls { padding-top: 4px; gap: 28px; }
+.home-institutions .home-institution-buttons button { width: 50px; height: 50px; }
+@media (hover: hover) and (pointer: fine) {
+  .home-institutions .home-institution-card:hover,.home-institutions .home-institution-card:focus-visible { transform: translateY(-5px); box-shadow: none; border-color: #e5dfd180; }
+  .home-institutions .home-institution-card:hover > img,.home-institutions .home-institution-card:focus-visible > img { transform: scale(1.065); }
+  .home-institutions .home-institution-card:hover .home-arrow,.home-institutions .home-institution-card:focus-visible .home-arrow { transform: none; background: var(--home-orange); border-color: var(--home-orange); rotate: 45deg; }
+}
+@media (max-width: 700px) {
+  .home-institutions .home-institutions-heading { grid-template-columns: 1fr; gap: 26px; padding-bottom: 30px; margin-bottom: 26px; }
+  .home-institutions-intro { max-width: 440px; justify-self: start; }
+  .home-institutions .home-institution-slider .home-institution-card { height: 470px; }
+  .home-institutions .home-institution-controls { gap: 16px; }
+  .home-institutions .home-institution-buttons button { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-institutions .home-institution-slider .home-institution-card > img,.home-institutions .home-institution-card .home-arrow { transition: none; }
+}
