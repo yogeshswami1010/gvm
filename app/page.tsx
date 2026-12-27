@@ -72,21 +72,29 @@ export default function Home() {
     const milestones = Array.from(timeline.querySelectorAll<HTMLElement>('li'));
     const markers = Array.from(timeline.querySelectorAll<HTMLElement>('.home-journey-marker'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const duration = 6000;
     let frame = 0;
-    let trackTop = 0;
-    let trackLength = 1;
+    let started = false;
+    let startTime: number | null = null;
+    let progress = reducedMotion.matches ? 1 : 0;
     let thresholds: number[] = [];
-    const update = () => {
-      frame = 0;
-      const bounds = timeline.getBoundingClientRect();
-      const vertical = window.matchMedia('(max-width: 700px)').matches;
-      const travel = vertical ? trackLength : window.innerHeight * .5;
-      const start = vertical ? window.innerHeight * .65 - trackTop : window.innerHeight * .82;
-      const progress = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, (start - bounds.top) / Math.max(1, travel)));
+    const render = () => {
       timeline.style.setProperty('--journey-progress', String(progress));
       milestones.forEach((milestone, index) => {
         milestone.classList.toggle('is-reached', progress >= (thresholds[index] ?? 0));
       });
+    };
+    const tick = (now: number) => {
+      if (startTime === null) startTime = now;
+      progress = Math.min(1, (now - startTime) / duration);
+      render();
+      frame = progress < 1 ? window.requestAnimationFrame(tick) : 0;
+    };
+    const start = () => {
+      if (started) return;
+      started = true;
+      if (reducedMotion.matches) { progress = 1; render(); }
+      else frame = window.requestAnimationFrame(tick);
     };
     const measure = () => {
       const bounds = timeline.getBoundingClientRect();
@@ -97,25 +105,33 @@ export default function Home() {
       if (!positions.length) return;
       const first = positions[0], last = positions[positions.length - 1];
       const vertical = window.matchMedia('(max-width: 700px)').matches;
-      trackTop = first.y;
-      trackLength = Math.max(1, vertical ? last.y - first.y : last.x - first.x);
-      thresholds = positions.map(point => (vertical ? point.y - first.y : point.x - first.x) / trackLength);
+      const length = Math.max(1, vertical ? last.y - first.y : last.x - first.x);
+      thresholds = positions.map(point => (vertical ? point.y - first.y : point.x - first.x) / length);
       timeline.style.setProperty('--journey-track-x', `${first.x}px`);
       timeline.style.setProperty('--journey-track-y', `${first.y}px`);
-      timeline.style.setProperty('--journey-track-length', `${trackLength}px`);
-      update();
+      timeline.style.setProperty('--journey-track-length', `${length}px`);
+      render();
     };
-    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    const onMotionChange = () => {
+      if (!reducedMotion.matches) return;
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      progress = 1;
+      render();
+    };
     timeline.dataset.journeyProgress = '';
     measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { start(); observer.disconnect(); }
+    }, { threshold: 0.15 });
+    observer.observe(timeline);
     window.addEventListener('resize', measure);
-    reducedMotion.addEventListener('change', update);
+    reducedMotion.addEventListener('change', onMotionChange);
     return () => {
+      observer.disconnect();
       window.cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', measure);
-      reducedMotion.removeEventListener('change', update);
+      reducedMotion.removeEventListener('change', onMotionChange);
       delete timeline.dataset.journeyProgress;
     };
   }, []);

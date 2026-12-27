@@ -229,7 +229,7 @@
   .home-mission-quote p { font-size: clamp(17px,4vw,24px); }
 }
 
-/* Scroll fills the journey rail and reveals each milestone as it is reached. */
+/* Automatic playback fills the journey rail and reveals each milestone. */
 .home-journey-timeline { --journey-label-size: clamp(17px,1.8vw,25px); --journey-progress: 1; position: relative; margin-top: 30px; }
 .home-journey-timeline ol { position: relative; margin: 0; }
 .home-journey-timeline li strong { border-bottom: 0; font-size: var(--journey-label-size); }
