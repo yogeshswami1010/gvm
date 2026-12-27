@@ -965,3 +965,11 @@ h3,
 @media (max-width: 900px) {
   .founder-copy .founder-name { font-size: clamp(18px, 4.5vw, 36px); }
 }
+
+/* Match shared footer headings to the homepage's more readable type scale. */
+.site-footer .footer-column > span { font: 400 clamp(21px,2vw,26px)/1.25 Georgia,serif; letter-spacing: .01em; color: var(--cream); margin-bottom: 16px; }
+.site-footer .footer-column > span::after { content: ''; display: block; width: 28px; height: 2px; background: var(--sage); margin-top: 14px; }
+.site-footer .footer-column { gap: 16px; }
+@media (max-width: 700px) {
+  .site-footer .footer-column > span { font-size: 21px; }
+}
