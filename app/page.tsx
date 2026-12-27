@@ -17,9 +17,9 @@ const work = [
   { name: 'Child welfare', detail: 'Care, protection & opportunity', image: '/gvm-balbari.jpg', href: '/bal-griha' },
 ];
 const stories = [
-  { name: 'Learning beyond the classroom', image: '/gvm-students.jpg', href: '/activities' },
-  { name: 'A legacy of human values', image: '/gvm-heritage.jpg', href: '/about' },
-  { name: 'Compassion in everyday action', image: '/gvm-cattle.jpg', href: '/gaushala' },
+  { name: 'Learning beyond the classroom', category: 'Campus life', description: 'Learning, creativity and shared experiences shape life on campus.', image: '/gvm-students.jpg', href: '/activities' },
+  { name: 'A legacy of human values', category: 'Our heritage', description: 'Discover the values that continue to guide generations at GVM.', image: '/gvm-heritage.jpg', href: '/about' },
+  { name: 'Compassion in everyday action', category: 'Service & care', description: 'Everyday care for animals, rooted in a lasting commitment to service.', image: '/gvm-cattle.jpg', href: '/gaushala' },
 ];
 const journey = [
   ['1950', 'Gandhi Vidya Mandir founded in Sardarshahr'],
@@ -192,9 +192,15 @@ export default function Home() {
     </section>
 
 
-    <section className="home-life home-row" aria-labelledby="life-title">
-      <div className="home-section-intro"><span className="home-rule" /><h2 id="life-title">Life at GVM.</h2><p>Stories of learning, service and community from across our campus.</p></div>
-      <div className="home-story-grid">{stories.map(item => <a className="home-story" href={item.href} key={item.name}><img src={item.image} alt="" loading="lazy" /><div><h3>{item.name}</h3><span aria-hidden="true">→</span></div></a>)}</div>
+    <section className="home-life" aria-labelledby="life-title">
+      <div className="home-section-intro home-life-heading">
+        <div><span className="home-life-eyebrow">Stories from our campus</span><h2 id="life-title">Life at <em>GVM.</em></h2></div>
+        <p>A place to learn. A community to belong to.<br />Discover the people, values and everyday moments that make GVM.</p>
+      </div>
+      <div className="home-story-grid">{stories.map((item, index) => <a className="home-story" href={item.href} key={item.name}>
+        <div className="home-story-image"><img src={item.image} alt="" loading="lazy" /><span className="home-story-category">{item.category}</span></div>
+        <div className="home-story-body"><span className="home-story-number">0{index + 1} / GVM JOURNAL</span><h3>{item.name}</h3><p>{item.description}</p><div className="home-story-action"><span>Explore story</span><span className="home-story-icon" aria-hidden="true">↗</span></div></div>
+      </a>)}</div>
     </section>
 
     <section className="home-support" id="offer"><h2>Help education serve humanity.</h2><a href="/support-us">Support GVM <span aria-hidden="true">→</span></a></section>
