@@ -86,7 +86,17 @@ export default function Home() {
 
     <section className="home-founder" id="about" aria-labelledby="home-founder-title">
       <a href="/about" className="home-founder-photo" aria-label="Read about Swami Shri Ram Sharanji"><img src="/swami-ram-sharanji.jpg" alt="Swami Shri Ram Sharanji, founder of Gandhi Vidya Mandir" fetchPriority="high" /></a>
-      <div className="home-founder-copy"><span className="home-rule" /><h2 id="home-founder-title">A life dedicated to service.</h2><p className="home-founder-name">Swami Shri Ram Sharanji</p><p>Inspired by the ideals of Mahatma Gandhi, our founder devoted his life to education, character building and the service of society.</p><a className="home-small-link" href="/about">Discover his legacy <span aria-hidden="true">↗</span></a></div>
+      <div className="home-founder-copy home-mission-copy">
+        <span className="home-rule" />
+        <h2 id="home-founder-title">Our Mission</h2>
+        <p>Gandhi Vidya Mandir (GVM) signifies an educational establishment that sows the seed of humanism into each human being. If I were to elaborate, ‘Gandhi Vidya’ would augment a life-style that is useful to all and benign to all; that would keep the human society held together despite diversity of views, environments and aptitudes, by an abiding bond of love; and that should, as well, be able to prevent degeneration of human society by providing equitable education of the highest order in different streams of knowledge. That would also foster rural upliftment, character building, creation of addiction-free society, self-purification, awareness for health and hygiene, “think no ill – do no ill” to anyone, and an urge to extend a helping hand in fulfilling the basic needs (of the society). I would call it GANDHI VIDYA, and its veritable sanctum would be MANDIR.</p>
+        <blockquote className="home-mission-quote">
+          <p lang="hi">॥ कुछ ना चाहो | काम आ जाओ ॥<br />॥ कोई और नहीं | कोई गैर नहीं ॥</p>
+          <cite>—Swami Shri Ramsharanji</cite>
+          <span>Formerly Shri Kanhaiyalal Dugar<br />Our Founder</span>
+        </blockquote>
+        <a className="home-small-link" href="/about">Discover his legacy <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
     <section className="home-institutions home-row" aria-labelledby="institutions-title">

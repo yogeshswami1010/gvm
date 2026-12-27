@@ -215,3 +215,16 @@
   .home-page .home-campus button::after { animation: none; }
   .home-institution-card,.home-story,.home-institution-card > img,.home-founder-photo img,.home-journey-photo img,.home-small-link span,.home-campus-link span,.home-support a span,.home-campus button,.home-support a,.home-footer a { transition: none; }
 }
+
+/* Full founder mission and quotation, with content-driven section height. */
+.home-mission-copy { align-items: stretch; }
+.home-mission-copy > p { max-width: none; }
+.home-mission-quote { margin: 38px 0 12px; padding-top: 28px; border-top: 1px solid #111a1626; text-align: center; color: #24475a; }
+.home-mission-quote p { font: 500 clamp(20px,1.7vw,28px)/1.65 Arial,sans-serif; }
+.home-mission-quote cite { display: block; margin-top: 12px; font: 600 15px/1.6 Arial,sans-serif; }
+.home-mission-quote > span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.9; }
+.home-mission-copy .home-small-link { align-self: flex-start; }
+@media (max-width: 700px) {
+  .home-mission-quote { margin-top: 30px; padding-top: 24px; }
+  .home-mission-quote p { font-size: clamp(17px,4vw,24px); }
+}
