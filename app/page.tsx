@@ -66,6 +66,59 @@ export default function Home() {
       });
     };
   }, []);
+  useEffect(() => {
+    const timeline = document.querySelector<HTMLElement>('.home-journey-timeline');
+    if (!timeline) return;
+    const milestones = Array.from(timeline.querySelectorAll<HTMLElement>('li'));
+    const markers = Array.from(timeline.querySelectorAll<HTMLElement>('.home-journey-marker'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let trackTop = 0;
+    let trackLength = 1;
+    let thresholds: number[] = [];
+    const update = () => {
+      frame = 0;
+      const bounds = timeline.getBoundingClientRect();
+      const vertical = window.matchMedia('(max-width: 700px)').matches;
+      const travel = vertical ? trackLength : window.innerHeight * .5;
+      const start = vertical ? window.innerHeight * .65 - trackTop : window.innerHeight * .82;
+      const progress = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, (start - bounds.top) / Math.max(1, travel)));
+      timeline.style.setProperty('--journey-progress', String(progress));
+      milestones.forEach((milestone, index) => {
+        milestone.classList.toggle('is-reached', progress >= (thresholds[index] ?? 0));
+      });
+    };
+    const measure = () => {
+      const bounds = timeline.getBoundingClientRect();
+      const positions = markers.map(marker => {
+        const point = marker.getBoundingClientRect();
+        return { x: point.left + point.width / 2 - bounds.left, y: point.top + point.height / 2 - bounds.top };
+      });
+      if (!positions.length) return;
+      const first = positions[0], last = positions[positions.length - 1];
+      const vertical = window.matchMedia('(max-width: 700px)').matches;
+      trackTop = first.y;
+      trackLength = Math.max(1, vertical ? last.y - first.y : last.x - first.x);
+      thresholds = positions.map(point => (vertical ? point.y - first.y : point.x - first.x) / trackLength);
+      timeline.style.setProperty('--journey-track-x', `${first.x}px`);
+      timeline.style.setProperty('--journey-track-y', `${first.y}px`);
+      timeline.style.setProperty('--journey-track-length', `${trackLength}px`);
+      update();
+    };
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    timeline.dataset.journeyProgress = '';
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    reducedMotion.addEventListener('change', update);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+      reducedMotion.removeEventListener('change', update);
+      delete timeline.dataset.journeyProgress;
+    };
+  }, []);
   const film = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const closeFilm = () => { video.current?.pause(); film.current?.close(); };
@@ -111,7 +164,7 @@ export default function Home() {
 
     <section className="home-journey" aria-labelledby="journey-title">
       <a href="/about" className="home-journey-photo" aria-label="Explore GVM history"><img src="/gvm-heritage.jpg" alt="An archival gathering at Gandhi Vidya Mandir" loading="lazy" /></a>
-      <div className="home-journey-copy"><h2 id="journey-title">A journey of service</h2><ol>{journey.map(([year,description]) => <li key={year}><strong>{year}</strong><span>{description}</span></li>)}</ol></div>
+      <div className="home-journey-copy"><h2 id="journey-title">A journey of service</h2><div className="home-journey-timeline"><div className="home-journey-track" aria-hidden="true"><span /></div><ol>{journey.map(([year,description]) => <li key={year}><strong>{year}</strong><i className="home-journey-marker" aria-hidden="true" /><span>{description}</span></li>)}</ol></div></div>
     </section>
 
     <section className="home-campus" aria-labelledby="campus-title">

@@ -228,3 +228,29 @@
   .home-mission-quote { margin-top: 30px; padding-top: 24px; }
   .home-mission-quote p { font-size: clamp(17px,4vw,24px); }
 }
+
+/* Scroll fills the journey rail and reveals each milestone as it is reached. */
+.home-journey-timeline { --journey-label-size: clamp(17px,1.8vw,25px); --journey-progress: 1; position: relative; margin-top: 30px; }
+.home-journey-timeline ol { position: relative; margin: 0; }
+.home-journey-timeline li strong { border-bottom: 0; font-size: var(--journey-label-size); }
+.home-journey-timeline li strong::after { display: none; }
+.home-journey-marker { position: absolute; left: 0; top: calc(var(--journey-label-size) * 1.2 + 20px); width: 7px; height: 7px; margin-top: -3px; border-radius: 50%; background: var(--home-orange); z-index: 1; transition: background .3s ease,box-shadow .3s ease; }
+.home-journey-track { position: absolute; left: var(--journey-track-x,0px); top: var(--journey-track-y,calc(var(--journey-label-size) * 1.2 + 20px)); width: var(--journey-track-length,80%); height: 2px; background: #e5dfd140; translate: 0 -50%; overflow: hidden; }
+.home-journey-track > span { display: block; width: 100%; height: 100%; background: var(--home-orange); transform: scaleX(var(--journey-progress)); transform-origin: left; }
+.home-journey-timeline[data-journey-progress] li > span { opacity: 0; translate: 0 10px; transition: opacity .45s ease,translate .45s ease; }
+.home-journey-timeline[data-journey-progress] li strong { opacity: .5; transition: opacity .35s ease; }
+.home-journey-timeline[data-journey-progress] .home-journey-marker { background: #65726b; }
+.home-journey-timeline[data-journey-progress] li.is-reached > span { opacity: 1; translate: 0 0; }
+.home-journey-timeline[data-journey-progress] li.is-reached strong { opacity: 1; }
+.home-journey-timeline[data-journey-progress] li.is-reached .home-journey-marker { background: var(--home-orange); box-shadow: 0 0 0 4px #d9440c20; }
+@media (max-width: 700px) {
+  .home-journey-timeline { --journey-label-size: 20px; }
+  .home-journey-timeline li { border-left: 0; }
+  .home-journey-marker { top: 27px; left: -3px; margin-top: 0; }
+  .home-journey-track { width: 2px; height: var(--journey-track-length,calc(100% - 60px)); translate: -50% 0; }
+  .home-journey-track > span { transform: scaleY(var(--journey-progress)); transform-origin: top; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-journey-timeline[data-journey-progress] li > span,.home-journey-timeline[data-journey-progress] li strong { opacity: 1; translate: none; transition: none; }
+  .home-journey-marker { transition: none; }
+}
