@@ -126,3 +126,13 @@
 @media (prefers-reduced-motion: reduce) {
   .about-body * { transition: none; scroll-behavior: auto; }
 }
+
+/* Official About GVM content within the retained editorial layout. */
+.about-value-label { display: block; margin-bottom: 16px; font: 500 10px/1.5 Arial,sans-serif; color: #b43b10; letter-spacing: .12em; text-transform: uppercase; }
+.about-body .about-founder-inspiration h3 { margin: 22px 0 12px; color: #ed8a50; font: 400 11px/1.5 Arial,sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.about-founder-inspiration > p { color: #f4efe4d1; font-size: 15px; line-height: 1.75; max-width: 650px; }
+.about-body .about-values h2 { font-size: clamp(32px,3.5vw,50px); }
+@media (max-width: 700px) {
+  .about-founder-inspiration > p { font-size: 15px; }
+  .about-body .about-values h2 { font-size: 32px; }
+}
