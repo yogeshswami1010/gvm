@@ -176,7 +176,6 @@ export default function Home() {
           <cite>—Swami Shri Ramsharanji</cite>
           <span>Formerly Shri Kanhaiyalal Dugar<br />Our Founder</span>
         </blockquote>
-        <a className="home-small-link" href="/about">Discover his legacy <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
