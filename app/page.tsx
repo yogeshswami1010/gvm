@@ -6,10 +6,10 @@ import './home.css';
 
 // Images can be replaced per institution without changing the slider.
 const institutions = [
-  { name: 'Basic Public School', detail: 'Values-based school education', image: '/gvm-basic-school.jpg', position: '50% 40%', href: '/activities' },
-  { name: 'Balbari Montessori School', detail: 'Foundations for lifelong learning', image: '/gvm-balbari.jpg', position: '50% 20%', href: '/activities' },
-  { name: 'Meera Niketan Senior Secondary School', detail: 'School education', image: '/gvm-students.jpg', position: '50% 40%', href: '/activities' },
-  { name: 'IASE Deemed University', detail: 'Higher education & research', image: '/gvm-campus-aerial.jpg', position: '50% 62%', href: '/activities' },
+  { name: 'Basic Public School', detail: 'Values-based school education', image: '/institutions/basic-public-school.jpeg', position: '50% 50%', href: '/activities' },
+  { name: 'Balbari Montessori School', detail: 'Foundations for lifelong learning', image: '/institutions/balbari.jpeg', position: '50% 40%', href: '/activities' },
+  { name: 'Meera Niketan Senior Secondary School', detail: 'School education', image: '/institutions/meera-niketan.png', position: '50% 45%', href: '/activities' },
+  { name: 'IASE Deemed University', detail: 'Higher education & research', image: '/institutions/iase-deemed.jpeg', position: '50% 55%', href: '/activities' },
   { name: 'Shri Bhanwar Lal Dugar Ayurveda Vishva Bharti', detail: 'Ayurveda education', image: '/gvm-activities.png', position: '50% 40%', href: '/activities' },
   { name: 'Swami Shri Ramsharan Ji College of Pharmacy', detail: 'Pharmacy education', image: '/gvm-basic-school.jpg', position: '50% 40%', href: '/activities' },
   { name: 'Gaushala Gandhi Vidhya Mandir', detail: 'Care, conservation & compassion', image: '/gvm-cattle.jpg', position: '50% 50%', href: '/gaushala' },
