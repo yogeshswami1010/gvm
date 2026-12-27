@@ -36,6 +36,36 @@ export default function Home() {
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const nodes = document.querySelectorAll<HTMLElement>([
+      '.home-stats > div', '.home-founder-photo', '.home-founder-copy',
+      '.home-section-intro', '.home-institution-card', '.home-work-card',
+      '.home-journey-photo', '.home-journey-copy', '.home-campus > div',
+      '.home-campus > button', '.home-story', '.home-support > *', '.home-footer > div',
+    ].join(','));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('home-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    nodes.forEach(node => {
+      node.dataset.homeReveal = '';
+      const siblingIndex = Array.from(node.parentElement?.children ?? []).indexOf(node);
+      node.style.setProperty('--home-delay', `${Math.min(Math.max(siblingIndex, 0), 3) * 85}ms`);
+      observer.observe(node);
+    });
+    return () => {
+      observer.disconnect();
+      nodes.forEach(node => {
+        delete node.dataset.homeReveal;
+        node.classList.remove('home-revealed');
+        node.style.removeProperty('--home-delay');
+      });
+    };
+  }, []);
   const film = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const closeFilm = () => { video.current?.pause(); film.current?.close(); };
