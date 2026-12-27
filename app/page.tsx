@@ -1,79 +1,93 @@
 'use client';
-import { useEffect } from 'react';
-import { SiteFooter, SiteHeader } from './site-chrome';
+
+import { useRef } from 'react';
+import { SiteHeader } from './site-chrome';
+import './home.css';
+
+const institutions = [
+  { name: 'IASE Deemed University', detail: 'Higher education & research', image: '/gvm-campus-aerial.jpg', position: '50% 62%' },
+  { name: 'Basic Public School', detail: 'Values-based school education', image: '/gvm-basic-school.jpg', position: '50% 40%' },
+  { name: 'Balbari School', detail: 'Foundations for lifelong learning', image: '/gvm-balbari.jpg', position: '50% 20%' },
+];
+const work = [
+  { name: 'Education', detail: 'Learning for a better society', image: '/gvm-balbari.jpg', href: '/activities', featured: true },
+  { name: 'Healthcare', detail: 'Accessible & compassionate care', image: '/gvm-activities.png', href: '/activities' },
+  { name: 'Rural development', detail: 'Stronger livelihoods, stronger villages', image: '/gvm-campus-aerial.jpg', href: '/activities' },
+  { name: 'Gaushala', detail: 'Care, conservation & compassion', image: '/gvm-cattle.jpg', href: '/gaushala' },
+  { name: 'Child welfare', detail: 'Care, protection & opportunity', image: '/gvm-balbari.jpg', href: '/bal-griha' },
+];
+const stories = [
+  { name: 'Learning beyond the classroom', image: '/gvm-students.jpg', href: '/activities' },
+  { name: 'A legacy of human values', image: '/gvm-heritage.jpg', href: '/about' },
+  { name: 'Compassion in everyday action', image: '/gvm-cattle.jpg', href: '/gaushala' },
+];
+const journey = [
+  ['1950', 'Gandhi Vidya Mandir founded in Sardarshahr'],
+  ['Learning', 'From early education to advanced research'],
+  ['Service', 'Health, livelihoods and rural welfare'],
+  ['Community', 'Care for children, families and animals'],
+  ['Today', 'An enduring legacy of education & service'],
+];
+
 export default function Home() {
- useEffect(()=>{
-  const nodes=document.querySelectorAll('[data-reveal]');
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('is-visible')}),{threshold:.14});
-  nodes.forEach(node=>observer.observe(node));
-  const onScroll=()=>{
-   document.querySelector('.nav')?.classList.toggle('is-small',window.scrollY>80);
-   if(window.matchMedia('(max-width: 900px)').matches){
-    document.querySelectorAll<HTMLElement>('.process .step,.deck-card').forEach(card=>{card.style.removeProperty('opacity');card.style.removeProperty('transform')});
-    return;
-   }
-   const steps=document.querySelector('.process .steps') as HTMLElement|null;
-   const processCards=Array.from(document.querySelectorAll('.process .step')) as HTMLElement[];
-   if(steps&&processCards.length){
-    const rect=steps.getBoundingClientRect();
-    const travel=Math.max(1,steps.offsetHeight-innerHeight);
-    const progress=Math.max(0,Math.min(1,-rect.top/travel));
-    const starts=[.03,.43,.82],ends=[.20,.60,.97];
-    const release=Math.max(0,Math.min(1,(progress-.995)/.005));
-    processCards.forEach((card,index)=>{
-     const raw=Math.max(0,Math.min(1,(progress-starts[index])/(ends[index]-starts[index])));
-     const eased=1-Math.pow(1-raw,3);
-     const enterY=(1-eased)*110;
-     const releaseY=release*115;
-     card.style.opacity=String(raw);
-     card.style.transform='translate3d(0,calc('+enterY+'vh - '+releaseY+'vh),0) rotate(0deg) scale(1)';
-    });
-   }
-   const deck=document.querySelector('.feature-deck') as HTMLElement|null;
-   const cards=Array.from(document.querySelectorAll('.deck-card')) as HTMLElement[];
-   if(!deck||!cards.length)return;
-   const travel=Math.max(1,deck.offsetHeight-innerHeight);
-   const progress=Math.max(0,Math.min(1,(scrollY-deck.offsetTop)/travel));
-   const starts=[.02,.34,.66],ends=[.25,.57,.89],finalX=[-82,0,82],finalY=[22,0,28],finalR=[-7,0,6];
-   cards.forEach((card,index)=>{const raw=Math.max(0,Math.min(1,(progress-starts[index])/(ends[index]-starts[index])));const eased=1-Math.pow(1-raw,3);const y=140*(1-eased)+finalY[index]*eased;const x=finalX[index]*eased;const rotation=(index===0?-15:index===1?10:-9)*(1-eased)+finalR[index]*eased;card.style.opacity=String(raw);card.style.transform=`translate3d(${x}px,${y}px,0) rotate(${rotation}deg) scale(${.9+.1*eased})`});
-  };
-  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
-  return()=>{observer.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll)};
- },[]);
- return <main><section className="hero" id="home">
-  <video className="hero-media" autoPlay muted loop playsInline preload="metadata" poster="https://cdn.prod.website-files.com/67890d3b1a9365a1173c954e/68414b36c5bc5cd43e314e77_Videoframe.webp"><source src="/gvm-drone-hero.mp4" type="video/mp4"/></video><div className="hero-shade"/>
-  <SiteHeader />
-  <div className="hero-copy shell"><div className="art-caption mono"><span>SWAMI SHRI RAM SHARANJI</span><span>1922–2022</span></div><h1>Gandhi Vidya<br/><em>Mandir (GVM)</em></h1><div className="hero-bottom"><p>Education with purpose. Service with sincerity. Gandhi Vidya Mandir nurtures knowledge, compassion and human values to empower communities and shape a brighter future.</p><a className="pill light" href="#offer">Discover GVM <span>↗</span></a></div></div>
-  <div className="scroll-cue mono">SCROLL TO DISCOVER <span>↓</span></div>
- </section><section data-reveal className="intro section shell centenary" id="about">
-  <div className="eyebrow mono">OUR FOUNDER · GVM</div>
-  <div className="founder-grid">
-    <figure className="founder-media">
-      <img src="/swami-ram-sharanji.jpg" alt="Swami Shri Ram Sharanji" />
-      <figcaption className="mono">SWAMI SHRI RAM SHARANJI · 1922–2022</figcaption>
-    </figure>
-    <div className="founder-copy">
-      <span className="mono">A LIFE OF SERVICE</span>
-      <h2><span className="founder-name">Swami Shri Ram Sharanji</span><em>1922–2022</em></h2>
-      <p>11th Feb 2022 marks the Birth Centenary of an Icon - Late Swami Shri Ram Sharanji (Formerly Shri Kanhaiyalalji Dugar). Swamiji has inspired generations of families of Sardarshahr, Churu, Rajasthan. Born and brought up in the erstwhile princely State of Bikaner, Shri Kanhaiyalal Dugar was spiritually inclined since his childhood. He devoted his entire life towards giving back to society. He took it a step further by leaving his luxurious house in Rajasthan to set up his dream charity project.</p>
-      <a className="text-link mono" href="/about">READ MORE ABOUT GVM <span>↗</span></a>
-    </div>
-  </div>
-</section>
-<section className="feature-deck"><div className="shell deck-grid"><div className="deck-copy"><span className="mono">GVM VALUES</span><h2>Education with<br/><em>human purpose</em></h2><p>Scroll to reveal the foundations of Gandhi Vidya Mandir.</p></div><div className="deck-stage"><article className="deck-card card-one"><span className="mono">01</span><h3>KNOWLEDGE</h3><p>Learning from pre-primary school to doctoral study.</p></article><article className="deck-card card-two"><span className="mono">02</span><h3>COMPASSION IN ACTION</h3><p>Care for children, communities and animals with dignity.</p></article><article className="deck-card card-three"><span className="mono">03</span><h3>SERVICE WITH SINCERITY</h3><p>Rural development, health and education for society.</p></article></div><div className="deck-progress"><i/><i/><i/></div></div></section>
-<section data-reveal className="gvm-overview"><div className="shell overview-grid"><article><span>01</span><h3>Introduction to GVM</h3><p>GVM was founded in 1950, on a 1200-acre piece of land, on one of the harshest and most backward terrains. Acutely prone to droughts, heat and cold waves, epidemics and other travesties of nature, GVM has striven to alleviate the acute backwardness through various permanent and adhoc programmes of education, culture, livelihood, health and hygiene schemes etc.</p><a href="/about">Read more <b>↗</b></a></article><article><span>02</span><h3>Our vision</h3><p>The importance of ethics and values too cannot be disregarded; otherwise a student would become a rudderless ship. In order to meet the manifold changes and challenges in the emotional maladies confronting the society at large, the institutions of higher education must set a mind-frame consciously ingrained in the humanistic values.</p><a href="/about">Read more <b>↗</b></a></article><article><span>03</span><h3>Essence of GVM</h3><p>GVM has had a glorious past. It has grown from strength-to-strength and its 50 years history is a saga of strides, struggles and success. “Service with Sincerity” is our watchword and the motto is “Gyan-bhanur-bhasatam” - “May the Sun of Knowledge Shine”.</p><a href="/about">Read more <b>↗</b></a></article><article><span>04</span><h3>Our inspirations</h3><p>Gandhi Vidya Mandir (GVM), founded in 1950 as a sequel to its founder’s dedication to the cause of Mahatma Gandhi whose assassination spurred a revolution in his heart and soul. His name was Shri Kanhaiyalal Dugar. Born and brought up in Sardarshahr in the erstwhile princely State of Bikaner in a very distinguished and wealthy family, yet, Shri Kanhaiyalal Dugar was spiritually inclined since his childhood.</p><a href="/about">Read more <b>↗</b></a></article></div></section>
+  const film = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const closeFilm = () => { video.current?.pause(); film.current?.close(); };
 
+  return <main className="home-page" id="home">
+    <SiteHeader />
+    <h1 className="home-sr-only">Gandhi Vidya Mandir — Education, service and human values</h1>
 
-<section data-reveal className="process section" id="how"><div className="shell"><div className="steps"><div className="step-stage"><article className="step"><div className="step-copy"><span className="mono">01</span><h3>Learn and grow</h3><p>Schools, higher education, research, hostels and libraries help learners build their futures.</p></div><div className="step-visual">⌁</div></article><article data-reveal className="step sage"><div className="step-copy"><span className="mono">02</span><h3>Serve communities</h3><p>Health camps, medical services, literacy and vocational programmes reach beyond the campus.</p></div><div className="step-visual">◎</div></article><article data-reveal className="step clay"><div className="step-copy"><span className="mono">03</span><h3>Care with dignity</h3><p>Bal Griha, Gau Shala and social-welfare homes put compassion into daily practice.</p></div><div className="step-visual">↗</div></article></div></div></div></section>
-<section data-reveal className="heritage-gallery"><div className="shell"><div className="gallery-heading"><div><span className="mono">GVM ARCHIVES</span><h2>Moments that<br/><em>shape a legacy.</em></h2></div><div className="gallery-side"><p>Historic photographs from Gandhi Vidya Mandir, preserving generations of learning, service and community.</p><div className="gallery-controls"><button type="button" aria-label="Previous gallery images" onClick={() => document.querySelector<HTMLElement>('.gallery-grid')?.scrollBy({ left: -window.innerWidth * .72, behavior: 'smooth' })}>←</button><button type="button" aria-label="Next gallery images" onClick={() => document.querySelector<HTMLElement>('.gallery-grid')?.scrollBy({ left: window.innerWidth * .72, behavior: 'smooth' })}>→</button></div></div></div><div className="gallery-grid"><figure className="gallery-item gallery-large"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_0403308400a84f20abe120675d7628bf~mv2.jpg/v1/fill/w_1100,h_900,al_c,q_85,usm_0.66_1.00_0.01/944c0d_0403308400a84f20abe120675d7628bf~mv2.jpg" alt="Historic GVM inauguration"/></figure><figure className="gallery-item"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_cf80327a884245e59b925c755b5cb46b~mv2.jpg/v1/fill/w_700,h_650,al_c,q_85,usm_0.66_1.00_0.01/944c0d_cf80327a884245e59b925c755b5cb46b~mv2.jpg" alt="GVM archival gathering"/></figure><figure className="gallery-item"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_7fa5d0a8508a47798ce27e74d2148fcd~mv2.jpg/v1/fill/w_700,h_650,al_c,q_85,usm_0.66_1.00_0.01/944c0d_7fa5d0a8508a47798ce27e74d2148fcd~mv2.jpg" alt="GVM service event"/></figure><figure className="gallery-item"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_e3255065f17f451a98424dd7bf19ab29~mv2.jpg/v1/fill/w_700,h_650,al_c,q_85,usm_0.66_1.00_0.01/944c0d_e3255065f17f451a98424dd7bf19ab29~mv2.jpg" alt="GVM archival ceremony"/></figure><figure className="gallery-item"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_4890e3aee88a4580a49f907fafa8582a~mv2.jpg/v1/fill/w_700,h_650,al_c,q_85,usm_0.66_1.00_0.01/944c0d_4890e3aee88a4580a49f907fafa8582a~mv2.jpg" alt="Historic GVM visit"/></figure><figure className="gallery-item"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_9f211daca4814c61b761c843745aa403~mv2.jpg/v1/fill/w_700,h_650,al_c,q_85,usm_0.66_1.00_0.01/944c0d_9f211daca4814c61b761c843745aa403~mv2.jpg" alt="GVM community moment"/></figure><figure className="gallery-item"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_9f2c6473462048d4a4ea1b34aa2dd5f4~mv2.jpg/v1/fill/w_700,h_650,al_c,q_85,usm_0.66_1.00_0.01/944c0d_9f2c6473462048d4a4ea1b34aa2dd5f4~mv2.jpg" alt="GVM archival photograph"/></figure><figure className="gallery-item"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_b012a1c22c40469aa476372ca64119bd~mv2.jpg/v1/fill/w_700,h_650,al_c,q_85,usm_0.66_1.00_0.01/944c0d_b012a1c22c40469aa476372ca64119bd~mv2.jpg" alt="GVM presentation"/></figure><figure className="gallery-item"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_c6f8f47d6e164c5f9ec930681df942c3~mv2.jpg/v1/fill/w_700,h_650,al_c,q_85,usm_0.66_1.00_0.01/944c0d_c6f8f47d6e164c5f9ec930681df942c3~mv2.jpg" alt="GVM historical gathering"/></figure><figure className="gallery-item"><img loading="lazy" src="https://static.wixstatic.com/media/944c0d_9b6dba92c96e428a844ef243a21525c6~mv2.jpg/v1/fill/w_700,h_650,al_c,q_85,usm_0.66_1.00_0.01/944c0d_9b6dba92c96e428a844ef243a21525c6~mv2.jpg" alt="GVM heritage moment"/></figure></div></div></section>
-<section data-reveal className="closing section" id="offer"><div className="shell closing-inner"><div><div className="eyebrow mono">SUPPORT OUR CAUSE</div><h2>Help education<br/><em>serve humanity.</em></h2></div><a className="circle-cta" href="/support-us">SUPPORT<br/>GVM <b>↗</b></a></div></section>
-<SiteFooter />
-<div className="modal" id="quote"><a className="modal-close" href="#offer">CLOSE ×</a><div className="modal-card"><span className="mono">FREE & WITHOUT OBLIGATION</span><h2>Tell us about<br/><em>your painting</em></h2><p>An art specialist will contact you within 48 hours.</p><form><input required placeholder="Your name"/><input required type="email" placeholder="Email address"/><textarea required placeholder="Artist, dimensions, history..."/><button className="pill light">Request offer <span>↗</span></button></form></div></div></main>
+    <section className="home-stats" aria-label="GVM at a glance">
+      <div><strong>1950</strong><span>Established</span></div>
+      <div><strong>75+</strong><span>Years of service</span></div>
+      <div><strong>1,200</strong><span>Campus acres</span></div>
+    </section>
+
+    <section className="home-founder" id="about" aria-labelledby="home-founder-title">
+      <a href="/about" className="home-founder-photo" aria-label="Read about Swami Shri Ram Sharanji"><img src="/swami-ram-sharanji.jpg" alt="Swami Shri Ram Sharanji, founder of Gandhi Vidya Mandir" fetchPriority="high" /></a>
+      <div className="home-founder-copy"><span className="home-rule" /><h2 id="home-founder-title">A life dedicated to service.</h2><p className="home-founder-name">Swami Shri Ram Sharanji</p><p>Inspired by the ideals of Mahatma Gandhi, our founder devoted his life to education, character building and the service of society.</p><a className="home-small-link" href="/about">Discover his legacy <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section className="home-institutions home-row" aria-labelledby="institutions-title">
+      <div className="home-section-intro"><span className="home-rule" /><h2 id="institutions-title">One vision.<br />Many institutions.</h2><p>A group of educational institutions serving learners across disciplines and generations.</p><a className="home-small-link" href="/activities">Explore education <span aria-hidden="true">↗</span></a></div>
+      <div className="home-institution-grid">{institutions.map(item => <a className="home-institution-card" href="/activities" key={item.name}><img src={item.image} alt={item.name === 'IASE Deemed University' ? 'IASE campus at Gandhi Vidya Mandir' : 'Education at Gandhi Vidya Mandir'} style={{objectPosition:item.position}} loading="lazy" /><div><h3>{item.name}</h3><p>{item.detail}</p><span className="home-arrow" aria-hidden="true">→</span></div></a>)}</div>
+    </section>
+
+    <section className="home-work home-row" aria-labelledby="work-title">
+      <div className="home-section-intro"><span className="home-rule" /><h2 id="work-title">Creating meaningful change.</h2><p>Beyond the classroom, GVM works for health, self-reliance and the well-being of communities.</p><a className="home-small-link" href="/activities">Our work <span aria-hidden="true">↗</span></a></div>
+      <div className="home-work-grid">{work.map(item => <a className={`home-work-card${item.featured ? ' home-work-featured' : ''}`} href={item.href} key={item.name}><img src={item.image} alt="" loading="lazy" /><div><h3>{item.name}</h3><p>{item.detail}</p></div><span className="home-arrow" aria-hidden="true">↗</span></a>)}</div>
+    </section>
+
+    <section className="home-journey" aria-labelledby="journey-title">
+      <a href="/about" className="home-journey-photo" aria-label="Explore GVM history"><img src="/gvm-heritage.jpg" alt="An archival gathering at Gandhi Vidya Mandir" loading="lazy" /></a>
+      <div className="home-journey-copy"><h2 id="journey-title">A journey of service</h2><ol>{journey.map(([year,description]) => <li key={year}><strong>{year}</strong><span>{description}</span></li>)}</ol></div>
+    </section>
+
+    <section className="home-campus" aria-labelledby="campus-title">
+      <img src="/gvm-campus-aerial.jpg" alt="Aerial view of the green Gandhi Vidya Mandir campus in Sardarshahr" loading="lazy" />
+      <div><h2 id="campus-title">Explore our campus.</h2><p>A sprawling, green campus in<br />Sardarshahr, Rajasthan.</p></div>
+      <button type="button" onClick={() => film.current?.showModal()} aria-label="Watch the GVM campus film"><span aria-hidden="true">▶</span></button>
+      <a href="/about" className="home-campus-link">Discover GVM <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section className="home-life home-row" aria-labelledby="life-title">
+      <div className="home-section-intro"><span className="home-rule" /><h2 id="life-title">Life at GVM.</h2><p>Stories of learning, service and community from across our campus.</p></div>
+      <div className="home-story-grid">{stories.map(item => <a className="home-story" href={item.href} key={item.name}><img src={item.image} alt="" loading="lazy" /><div><h3>{item.name}</h3><span aria-hidden="true">→</span></div></a>)}</div>
+    </section>
+
+    <section className="home-support" id="offer"><h2>Help education serve humanity.</h2><a href="/support-us">Support GVM <span aria-hidden="true">→</span></a></section>
+
+    <footer className="home-footer" id="contact">
+      <div className="home-footer-brand"><a href="/">Gandhi Vidya Mandir</a><p>Education · Service · Social welfare</p><span>Sardarshahr, Rajasthan – 331401, India</span></div>
+      <div><h2>About</h2><a href="/about">Our history</a><a href="/team">Our team</a><a href="/about">Mission & values</a></div>
+      <div><h2>Institutions</h2><a href="/activities">IASE Deemed University</a><a href="/activities">Basic Public School</a><a href="/activities">Balbari School</a></div>
+      <div><h2>Our work</h2><a href="/activities">Education</a><a href="/activities">Healthcare</a><a href="/activities">Rural development</a><a href="/gaushala">Gaushala</a></div>
+      <div><h2>Connect</h2><a href="/contact">Contact us</a><a href="/bal-griha">Bal Griha</a><a href="/support-us">Support GVM</a></div>
+      <a className="home-footer-seal" href="/about" aria-label="About Gandhi Vidya Mandir"><img src="/gvm-logo.png" alt="Gandhi Vidya Mandir seal" loading="lazy" /></a>
+      <div className="home-footer-bottom"><span>© 2026 Gandhi Vidya Mandir</span><a href="mailto:gvmcentraloffice@gmail.com">gvmcentraloffice@gmail.com</a><a href="tel:+911564220025">01564-220025</a></div>
+    </footer>
+
+    <dialog ref={film} className="home-film" aria-labelledby="home-film-title" onCancel={() => video.current?.pause()} onClick={event => { if(event.target === event.currentTarget) closeFilm(); }}><div><button className="home-film-close" type="button" onClick={closeFilm}>Close ×</button><h2 id="home-film-title">Explore Gandhi Vidya Mandir</h2><video ref={video} controls playsInline preload="none" poster="/gvm-campus-aerial.jpg"><source src="/gvm-drone-hero.mp4" type="video/mp4" /><p>Your browser does not support video. <a href="/gvm-drone-hero.mp4">Open the campus film</a>.</p></video></div></dialog>
+  </main>;
 }
-
-
-
-
-
-
-
