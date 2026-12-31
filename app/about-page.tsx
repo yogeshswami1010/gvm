@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { SiteFooter, SiteHeader } from './site-chrome';
 import './about.css';
+import { PageFaq } from './page-faq';
 
 const milestones = [
   ['1950', 'Gandhi Vidya Mandir founded in Sardarshahr'],
@@ -21,7 +22,7 @@ export function AboutPage() {
     const nodes = body.current.querySelectorAll<HTMLElement>([
       '.about-title-row > *', '.about-campus', '.about-story > div', '.about-stats > div',
       '.about-founder-image', '.about-founder-copy', '.about-values > *', '.about-principles article',
-      '.about-mission-layout > *', '.about-outreach > *', '.about-history h2', '.about-history-row > figure', '.about-history li',
+      '.about-mission-layout > *', '.about-outreach > *', '.about-history h2', '.about-history-row > figure', '.about-history li', '.page-faq-heading', '.page-faq-list > details',
     ].join(','));
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -48,7 +49,7 @@ export function AboutPage() {
         <nav className="about-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav>
         <div className="about-title-row"><h1 id="about-title">A legacy built<br />on purpose.</h1><p>Gandhi Vidya Mandir ·<br />Sardarshahr, Rajasthan · Since 1950</p></div>
       </section>
-      <nav className="about-section-nav about-wrap" aria-label="Explore this page"><span>Explore GVM</span><a href="#our-story">Our story</a><a href="#our-founder">Our founder</a><a href="#our-values">Vision & values</a><a href="#our-mission">Our mission</a><a href="#our-work">Our work</a><a href="#our-journey">Our journey</a></nav>
+      <nav className="about-section-nav about-wrap" aria-label="Explore this page"><span>Explore GVM</span><a href="#our-story">Our story</a><a href="#our-founder">Our founder</a><a href="#our-values">Vision & values</a><a href="#our-mission">Our mission</a><a href="#our-work">Our work</a><a href="#our-journey">Our journey</a><a href="#page-questions">Useful to know</a></nav>
 
       <figure className="about-campus"><img src="/institutions/iase-deemed.jpeg" alt="The Gandhi Vidya Mandir campus in Sardarshahr, Rajasthan" fetchPriority="high" /><figcaption>The Gandhi Vidya Mandir campus, Sardarshahr, Rajasthan</figcaption></figure>
 
@@ -83,6 +84,12 @@ export function AboutPage() {
       <section id="our-work" className="about-outreach about-wrap" aria-labelledby="outreach-title"><figure><img src="/institutions/balbari.jpeg" alt="School grounds and gardens at Gandhi Vidya Mandir" loading="lazy" /><figcaption>Rooted in Sardarshahr. Connected to its communities.</figcaption></figure><div><span className="about-kicker">Beyond the classroom</span><h2 id="outreach-title">Learning becomes<br /><em>service.</em></h2><p>The founder’s approach connected learning with direct social engagement. Students encountered village life and community needs through practical service. Libraries, health initiatives, vocational skills, agriculture and care for children formed part of this wider commitment.</p><div className="about-outreach-links"><a href="/activities"><span><strong>Education & opportunity</strong><small>Learning across disciplines and stages of life</small></span><b aria-hidden="true">↗</b></a><a href="/activities"><span><strong>Health & rural welfare</strong><small>Knowledge and care beyond campus boundaries</small></span><b aria-hidden="true">↗</b></a><a href="/bal-griha"><span><strong>Care with dignity</strong><small>Compassion, belonging and human values</small></span><b aria-hidden="true">↗</b></a></div></div></section>
 
       <section id="our-journey" className="about-history" aria-labelledby="about-history-title"><div className="about-wrap"><h2 id="about-history-title">From a vision<br />to a university.</h2><p className="about-history-lead">An educational journey shaped by generations of commitment.</p><span className="about-orange-rule" /><div className="about-history-row"><figure><img src="/gvm-heritage.jpg" alt="An archival inauguration at Gandhi Vidya Mandir" loading="lazy" /></figure><ol tabIndex={0} aria-label="Explore academic milestones">{milestones.map(([year, text]) => <li key={year}><strong>{year}</strong><p>{text}</p></li>)}</ol></div></div></section>
+      <PageFaq title="Get to know GVM." items={[
+        {question:'What is Gandhi Vidya Mandir?',answer:'GVM is an educational and service community established in 1950 at Sardarshahr, Rajasthan. Its institutions and activities connect learning, human values and a commitment to society.'},
+        {question:'How can I explore the different institutions?',answer:'The Institutions page brings all nine entries together. Each institution has a dedicated page with an introduction and an enquiry route.'},
+        {question:'Where can I learn about GVM’s work beyond education?',answer:'Our Work introduces healthcare, rural development, Gaushala and child welfare alongside education. The individual pages explain their focus and how to connect with GVM.'},
+        {question:'Can I arrange a campus visit?',answer:'Contact GVM or the relevant institution before travelling. The team can help confirm the location and suitable visit arrangements.'},
+      ]} />
     </div>
 
     <section className="gvm-page-cta inner-page-cta"><p>GANDHI VIDYA MANDIR · SARDARSHAHR, RAJASTHAN</p><h2>Education with<br /><em>social commitment.</em></h2><a href="/support-us">Support our cause <b>↗</b></a></section>

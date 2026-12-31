@@ -1,3 +1,5 @@
+import { enrichPage } from './page-enrichment';
+import type { FaqItem } from './page-faq';
 import { institutionDirectory } from './site-map';
 
 export type PageCard = { title: string; text: string; image: string; href: string; group?: string };
@@ -9,6 +11,8 @@ export type ContentPageData = {
   cards?: PageCard[]; cardTitle?: string; kind?: 'gallery' | 'contact' | 'support';
   details?: { title: string; text: string[]; points?: string[] }[];
   quote?: { text: string; by: string };
+  editorial?: { eyebrow:string;title:string;paragraphs:string[];image:string;caption:string;link:{label:string;href:string} };
+  faqs?: FaqItem[];
   primary?: { label: string; href: string };
   official?: { label: string; href: string };
 };
@@ -131,3 +135,5 @@ for(const item of institutionDirectory) {
 // Preserve earlier links while directing visitors to the new content experience.
 contentPages.activities={...contentPages['our-work'],category:'Our Work'};
 contentPages.news={...contentPages.events,category:'News & Events'};
+
+for(const [slug,page] of Object.entries(contentPages)) Object.assign(page,enrichPage(slug,page));
