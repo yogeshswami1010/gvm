@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { SiteHeader } from './site-chrome';
+import { SiteFooter, SiteHeader } from './site-chrome';
 import './home.css';
 
 // Images can be replaced per institution without changing the slider.
@@ -78,7 +78,7 @@ export default function Home() {
       '.home-stats > div', '.home-founder-photo', '.home-founder-copy',
       '.home-section-intro', '.home-institution-card', '.home-work-card',
       '.home-journey-photo', '.home-journey-copy',
-      '.home-story', '.home-support > *', '.home-footer > div',
+      '.home-story', '.home-support > *',
     ].join(','));
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -250,15 +250,7 @@ export default function Home() {
 
     <section className="home-support" id="offer"><h2>Help education serve humanity.</h2><a href="/support-us">Support GVM <span aria-hidden="true">→</span></a></section>
 
-    <footer className="home-footer" id="contact">
-      <div className="home-footer-brand"><a href="/">Gandhi Vidya Mandir</a><p>Education · Service · Social welfare</p><span>Sardarshahr, Rajasthan – 331401, India</span></div>
-      <div><h2>About</h2><a href="/about">Our history</a><a href="/team">Our team</a><a href="/about">Mission & values</a></div>
-      <div><h2>Institutions</h2><a href="/activities">IASE Deemed University</a><a href="/activities">Basic Public School</a><a href="/activities">Balbari School</a></div>
-      <div><h2>Our work</h2><a href="/activities">Education</a><a href="/activities">Healthcare</a><a href="/activities">Rural development</a><a href="/gaushala">Gaushala</a></div>
-      <div><h2>Connect</h2><a href="/contact">Contact us</a><a href="/bal-griha">Bal Griha</a><a href="/support-us">Support GVM</a></div>
-      <a className="home-footer-seal" href="/about" aria-label="About Gandhi Vidya Mandir"><img src="/gvm-logo.png" alt="Gandhi Vidya Mandir seal" loading="lazy" /></a>
-      <div className="home-footer-bottom"><span>© 2026 Gandhi Vidya Mandir</span><a href="mailto:gvmcentraloffice@gmail.com">gvmcentraloffice@gmail.com</a><a href="tel:+911564220025">01564-220025</a></div>
-    </footer>
+    <SiteFooter />
 
   </main>;
 }
