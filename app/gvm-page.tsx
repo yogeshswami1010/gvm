@@ -2,9 +2,7 @@ import { AboutPage } from './about-page';
 import { GvmPageData } from './gvm-content';
 import { SiteFooter, SiteHeader } from './site-chrome';
 
-const campusContacts = [
-  ['IASE Deemed University', '01564-223054'], ['Engineering Department', '01564-222248'], ['Management Department', '01564-222248'], ['Biotechnology Department', '01564-222204'], ['Physiotherapy Department', '01564-275536'], ['Veterinary Department', '01564-275542'], ['Mahila Mahavidyalaya', '01564-224658'], ['Guest House', '01564-223982'], ['Basic Teachers’ Training College', '01564-220056'], ['Ayurveda Vishwa Bharati', '01564-220176'], ['Panchkaram Department', '01564-225454'], ['Krishi Vigyan Kendra', '01564-221624'], ['Basic Higher Secondary School', '01564-220277'], ['SSRD Higher Secondary School', '01564-220209'], ['National Open School', '01564-225535'], ['Meera Niketan (Girls HS School)', '01564-220261'], ['Balbari School', '01564-220265'], ['Pratap Hostel', '01564-225323'], ['Durgawati Hostel', '01564-220420'], ['Bajaj Hostel', '01564-275748'], ['Nahta Hostel', '01564-224304'], ['Bal Grih, Subh-Seva Ashram', '01564-223641'], ['GVM Sah-Upbhogta Bhandar', '01564-220676'], ['Gaay Seva Sadan', '01564-220676'], ['Seth Budhmal Dugar College', '01564-220027'], ['Jawahar Navodya School', '01564-220010'], ['Aaapani Yojna', '01564-222056'], ['Panchayat Samiti', '01564-220050'], ['Sah. Dugadh Avsheetan Kendra', '01564-220192'], ['Jaldaay Department', '01564-220275'], ['Vidyut Mandal', '01564-220028'], ['GVM Post-office and Telegram', '01564-220257'], ['Oriental Bank of Commerce (OBC)', '01564-220947'],
-];
+import { campusContacts } from './campus-contacts';
 
 function ContactHub() {
   return <>

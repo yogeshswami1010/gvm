@@ -1,25 +1,42 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
+import { navigationGroups } from './site-map';
+import './header.css';
+
 export function SiteHeader() {
-  return (
-    <header className="nav reference-nav">
-      <div className="nav-left">
-        <a className="brand nav-cell logo-cell" href="/"><span className="logo-wordmark">Gandhi Vidhya Mandir</span></a>
-      </div>
-      <nav>
-        <a href="/activities">ACTIVITIES</a>
-        <a href="/about">ABOUT GVM</a>
-        <a href="/gaushala">GAU SHALA</a>
-        <a href="/bal-griha">BAL GRIHA</a>
-        <a href="/contact">CONTACT</a>
-      </nav>
-      <details className="mobile-nav">
-        <summary aria-label="Open navigation menu"><span>MENU</span><i aria-hidden="true"></i></summary>
-        <div className="mobile-nav-panel">
-          <a href="/activities">Activities</a><a href="/about">About GVM</a><a href="/gaushala">Gau Shala</a><a href="/bal-griha">Bal Griha</a><a href="/contact">Contact</a><a href="/support-us">Support GVM</a>
-        </div>
-      </details>
-      <a className="request-offer" href="/support-us"><span>SUPPORT GVM</span><b>›</b></a>
-    </header>
-  );
+  const root = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const activeGroup = pathname === '/gaushala' ? '/our-work' : navigationGroups.find(group => pathname === group.href || group.items.some(item => pathname === item.href))?.href;
+  const closeMenus = () => root.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(menu => { menu.open = false; });
+  useEffect(() => { closeMenus(); }, [pathname]);
+  useEffect(() => {
+    const outside = (event: PointerEvent) => { if (event.target instanceof Node && !root.current?.contains(event.target)) closeMenus(); };
+    const escape = (event: KeyboardEvent) => {
+      if(event.key !== 'Escape') return;
+      const openMenu = root.current?.querySelector<HTMLDetailsElement>('.gvm-nav-dropdown[open],.gvm-mobile-menu[open]');
+      closeMenus();
+      openMenu?.querySelector<HTMLElement>('summary')?.focus();
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
+  }, []);
+  return <header className="nav reference-nav gvm-header" ref={root}>
+    <div className="nav-left"><a className="brand nav-cell logo-cell" href="/" aria-label="Gandhi Vidya Mandir home"><span className="logo-wordmark">Gandhi Vidya Mandir</span></a></div>
+    <nav className="gvm-primary-nav" aria-label="Main navigation">
+      {navigationGroups.map(group => <details className={`gvm-nav-dropdown${group.label === 'Institutions' ? ' gvm-nav-mega' : ''}`} key={group.href} onToggle={event => {
+        if(!event.currentTarget.open) return;
+        root.current?.querySelectorAll<HTMLDetailsElement>('.gvm-nav-dropdown').forEach(menu => { if(menu !== event.currentTarget) menu.open = false; });
+      }}><summary className={activeGroup === group.href ? 'is-active' : ''}>{group.label}<span aria-hidden="true">⌄</span></summary>
+        <div className="gvm-nav-panel"><div className="gvm-nav-panel-heading"><span>{group.description}</span><a href={group.href} onClick={closeMenus}>Explore {group.label} <b aria-hidden="true">↗</b></a></div><div className="gvm-nav-panel-links">{group.items.map((item,index) => <a key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} onClick={closeMenus}><span aria-hidden="true">{String(index+1).padStart(2,'0')}</span>{item.label}<b aria-hidden="true">↗</b></a>)}</div></div>
+      </details>)}
+      <a className="gvm-contact-link" href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>Contact</a>
+    </nav>
+    <details className="gvm-mobile-menu"><summary><span>Menu</span><i aria-hidden="true" /></summary><div className="gvm-mobile-panel"><a className="gvm-mobile-home" href="/" onClick={closeMenus}>Home <span aria-hidden="true">↗</span></a>{navigationGroups.map(group => <details key={group.href} className="gvm-mobile-group"><summary>{group.label}<span aria-hidden="true">+</span></summary><div><a href={group.href} onClick={closeMenus}>Explore {group.label} <b aria-hidden="true">↗</b></a>{group.items.map(item => <a key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} onClick={closeMenus}>{item.label}</a>)}</div></details>)}<a className="gvm-mobile-home" href="/contact" onClick={closeMenus}>Contact <span aria-hidden="true">↗</span></a><a className="gvm-mobile-support" href="/support-us" onClick={closeMenus}>Support GVM <span aria-hidden="true">→</span></a></div></details>
+    <a className="request-offer" href="/support-us"><span>Support GVM</span><b aria-hidden="true">↗</b></a>
+  </header>;
 }
 
 export { SiteFooter } from './site-footer';

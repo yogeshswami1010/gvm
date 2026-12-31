@@ -3,29 +3,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { SiteFooter, SiteHeader } from './site-chrome';
 import './home.css';
+import { institutionDirectory as institutions } from './site-map';
 
-// Images can be replaced per institution without changing the slider.
-const institutions = [
-  { name: 'Basic Public School', detail: 'Values-based school education', image: '/institutions/basic-public-school.jpeg', position: '50% 50%', href: '/activities' },
-  { name: 'Balbari Montessori School', detail: 'Foundations for lifelong learning', image: '/institutions/balbari.jpeg', position: '50% 40%', href: '/activities' },
-  { name: 'Meera Niketan Senior Secondary School', detail: 'School education', image: '/institutions/meera-niketan.png', position: '50% 45%', href: '/activities' },
-  { name: 'IASE Deemed University', detail: 'Higher education & research', image: '/institutions/iase-deemed.jpeg', position: '50% 55%', href: '/activities' },
-  { name: 'Shri Bhanwar Lal Dugar Ayurveda Vishva Bharti', detail: 'Ayurveda education', image: '/gvm-activities.png', position: '50% 40%', href: '/activities' },
-  { name: 'Swami Shri Ramsharan Ji College of Pharmacy', detail: 'Pharmacy education', image: '/gvm-basic-school.jpg', position: '50% 40%', href: '/activities' },
-  { name: 'Gaushala Gandhi Vidhya Mandir', detail: 'Care, conservation & compassion', image: '/gvm-cattle.jpg', position: '50% 50%', href: '/gaushala' },
-  { name: 'Krishi Vigyan Kendra', detail: 'Agriculture & rural development', image: '/gvm-campus-aerial.jpg', position: '50% 25%', href: '/activities' },
-  { name: 'Balgarh', detail: 'Part of the GVM community', image: '/gvm-balbari.jpg', position: '50% 50%', href: '/activities' },
-];
 const work = [
-  { name: 'Education', detail: 'Learning for a better society', image: '/gvm-balbari.jpg', href: '/activities', featured: true },
-  { name: 'Healthcare', detail: 'Accessible & compassionate care', image: '/gvm-activities.png', href: '/activities' },
-  { name: 'Rural development', detail: 'Stronger livelihoods, stronger villages', image: '/gvm-campus-aerial.jpg', href: '/activities' },
+  { name: 'Education', detail: 'Learning for a better society', image: '/gvm-balbari.jpg', href: '/education', featured: true },
+  { name: 'Healthcare', detail: 'Accessible & compassionate care', image: '/gvm-activities.png', href: '/healthcare' },
+  { name: 'Rural development', detail: 'Stronger livelihoods, stronger villages', image: '/gvm-campus-aerial.jpg', href: '/rural-development' },
   { name: 'Gaushala', detail: 'Care, conservation & compassion', image: '/gvm-cattle.jpg', href: '/gaushala' },
   { name: 'Child welfare', detail: 'Care, protection & opportunity', image: '/gvm-balbari.jpg', href: '/bal-griha' },
 ];
 const stories = [
-  { name: 'Learning beyond the classroom', category: 'Campus life', description: 'Learning, creativity and shared experiences shape life on campus.', image: '/gvm-students.jpg', href: '/activities' },
-  { name: 'A legacy of human values', category: 'Our heritage', description: 'Discover the values that continue to guide generations at GVM.', image: '/gvm-heritage.jpg', href: '/about' },
+  { name: 'Learning beyond the classroom', category: 'Campus life', description: 'Learning, creativity and shared experiences shape life on campus.', image: '/gvm-students.jpg', href: '/campus-life' },
+  { name: 'A legacy of human values', category: 'Our heritage', description: 'Discover the values that continue to guide generations at GVM.', image: '/gvm-heritage.jpg', href: '/founder' },
   { name: 'Compassion in everyday action', category: 'Service & care', description: 'Everyday care for animals, rooted in a lasting commitment to service.', image: '/gvm-cattle.jpg', href: '/gaushala' },
 ];
 const journey = [
@@ -188,7 +177,7 @@ export default function Home() {
     <section className="hero" id="home">
   <video className="hero-media" autoPlay muted loop playsInline preload="metadata" poster="https://cdn.prod.website-files.com/67890d3b1a9365a1173c954e/68414b36c5bc5cd43e314e77_Videoframe.webp"><source src="/gvm-drone-hero.mp4" type="video/mp4"/></video><div className="hero-shade"/>
   <SiteHeader />
-  <div className="hero-copy shell"><div className="art-caption mono"><span>SWAMI SHRI RAM SHARANJI</span><span>1922–2022</span></div><h1>Gandhi Vidya<br/><em>Mandir (GVM)</em></h1><div className="hero-bottom"><p>Education with purpose. Service with sincerity. Gandhi Vidya Mandir nurtures knowledge, compassion and human values to empower communities and shape a brighter future.</p><a className="pill light" href="#offer">Discover GVM <span>↗</span></a></div></div>
+  <div className="hero-copy shell"><div className="art-caption mono"><span>SWAMI SHRI RAM SHARANJI</span><span>1922–2022</span></div><h1>Gandhi Vidya<br/><em>Mandir (GVM)</em></h1><div className="hero-bottom"><p>Education with purpose. Service with sincerity. Gandhi Vidya Mandir nurtures knowledge, compassion and human values to empower communities and shape a brighter future.</p><a className="pill light" href="/about">Discover GVM <span>↗</span></a></div></div>
   <div className="scroll-cue mono">SCROLL TO DISCOVER <span>↓</span></div>
  </section>
 
@@ -213,7 +202,7 @@ export default function Home() {
     </section>
 
     <section className="home-institutions home-row" aria-labelledby="institutions-title">
-      <div className="home-section-intro home-institutions-heading"><div><span className="home-institutions-eyebrow">The GVM network · 09 institutions</span><h2 id="institutions-title">One vision.<br /><em>Many institutions.</em></h2></div><div className="home-institutions-intro"><p>A shared commitment to learning, care and service. Discover the institutions that bring the GVM vision to life.</p><a className="home-small-link" href="/activities">Explore our institutions <span aria-hidden="true">↗</span></a></div></div>
+      <div className="home-section-intro home-institutions-heading"><div><span className="home-institutions-eyebrow">The GVM network · 09 institutions</span><h2 id="institutions-title">One vision.<br /><em>Many institutions.</em></h2></div><div className="home-institutions-intro"><p>A shared commitment to learning, care and service. Discover the institutions that bring the GVM vision to life.</p><a className="home-small-link" href="/institutions">Explore our institutions <span aria-hidden="true">↗</span></a></div></div>
       <div className="home-institution-slider">
         <div className="home-institution-grid" id="institution-slides" ref={institutionTrack} tabIndex={0} role="group" aria-label="Browse all nine GVM institutions" onKeyDown={event => { if(event.target !== event.currentTarget) return; if(event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); moveInstitutions(event.key === 'ArrowRight' ? 1 : -1); } }}>
           {institutions.map((item, index) => <a className="home-institution-card" href={item.href} key={item.name}><img src={item.image} alt="" style={{objectPosition:item.position}} loading="lazy" /><span className="home-institution-badge">{String(index + 1).padStart(2, '0')} <span aria-hidden="true">/</span> 09</span><div><p>{item.detail}</p><h3>{item.name}</h3><span className="home-arrow" aria-hidden="true">↗</span></div></a>)}
@@ -227,7 +216,7 @@ export default function Home() {
     </section>
 
     <section className="home-work home-row" aria-labelledby="work-title">
-      <div className="home-section-intro"><span className="home-rule" /><h2 id="work-title">Creating meaningful change.</h2><p>Beyond the classroom, GVM works for health, self-reliance and the well-being of communities.</p><a className="home-small-link" href="/activities">Our work <span aria-hidden="true">↗</span></a></div>
+      <div className="home-section-intro"><span className="home-rule" /><h2 id="work-title">Creating meaningful change.</h2><p>Beyond the classroom, GVM works for health, self-reliance and the well-being of communities.</p><a className="home-small-link" href="/our-work">Our work <span aria-hidden="true">↗</span></a></div>
       <div className="home-work-grid">{work.map(item => <a className={`home-work-card${item.featured ? ' home-work-featured' : ''}`} href={item.href} key={item.name}><img src={item.image} alt="" loading="lazy" /><div><h3>{item.name}</h3><p>{item.detail}</p></div><span className="home-arrow" aria-hidden="true">↗</span></a>)}</div>
     </section>
 
